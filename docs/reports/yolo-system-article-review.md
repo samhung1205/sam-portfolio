@@ -49,3 +49,5 @@ Notion：<https://app.notion.com/p/PySide6-Web-YOLO-System-3f8810f2a7c481f1b265c
 目前 Articles 正式列表仍為空。已依本人要求寫入 Notion 草稿，沒有切換 Published、執行正式同步、commit、push 或部署。
 
 本人可直接在 Notion 繼續編輯；決定發布時再設定 Published 與 PublishedAt，由既有流程同步。草稿已附 Markdown、metadata 與使用現有文章模板的隔離本機預覽，不需為此改變網站架構。
+
+2026-12-27 更新：文章已由 2026-10-14 的自動同步公開（遠端提交 4e418e3），取代上文「尚未發佈」的狀態。改版分支併入後只更新外框，正文未變；沒有另外讀取 Notion 核對目前狀態。

@@ -18,7 +18,7 @@
 | 聯絡 | 首頁最下方的聯絡區。 | 主選單 |
 | 研究 | 論文摘要、結果、限制與全文 PDF。 | 作品頁的「研究」分頁、頁尾 |
 | 履歷 | 學經歷、獎項、技能與 PDF 下載。 | 首頁按鈕、關於頁、頁尾 |
-| 文章 | 從 Notion 發布的筆記，目前沒有公開文章。 | 有文章後再加到頁尾 |
+| 文章 | 從 Notion 發布的筆記，目前公開一篇。 | 頁尾 |
 | YOLO System 案例 | 架構、重構與工程取捨。 | 作品卡片 |
 
 ## 2. 如何在自己的電腦預覽？
@@ -74,9 +74,9 @@ python3 -m http.server 8000
 
 LifeOps 與 ScamShield 使用 `section: "personal"`，只顯示名稱與文字。請勿把私人網址或資料填入 `js/data.js`，這支檔案會隨網站公開。
 
-### 文章公開後加入口
+### 文章入口
 
-第一篇文章同步成功後，在 `_src/config/nav.json` 的 `footer` 加上 `{ "label": "文章", "href": "articles.html" }`，再重新建置並重產文章外框。
+頁尾的「文章」連結寫在 `_src/config/nav.json` 的 `footer`。若文章全部下架，請移除 `{ "label": "文章", "href": "articles.html" }`，再重新建置並重產文章外框。
 
 ### 更新履歷
 
@@ -114,7 +114,7 @@ LifeOps 與 ScamShield 使用 `section: "personal"`，只顯示名稱與文字�
 
 ### 目前的 YOLO 文章
 
-[從 PySide6 到桌面與 Web 共用後端：YOLO System 的漸進式重構](https://app.notion.com/p/PySide6-Web-YOLO-System-3f8810f2a7c481f1b265c643257216c6) 已放入 Site Articles，目前為 `Draft`。之後請在 Notion 編輯與決定發布。
+[從 PySide6 到桌面與 Web 共用後端：YOLO System 的漸進式重構](https://app.notion.com/p/PySide6-Web-YOLO-System-3f8810f2a7c481f1b265c643257216c6) 已由 2026-10-14 的自動同步公開。之後請在 Notion 編輯，要下架就改回 `Draft`。
 
 本機 [Markdown 草稿](_drafts/articles/yolo-system-api-refactoring.md) 是入稿時的備份，不會自動與 Notion 雙向同步。更多題目可參考 [文章選題庫](docs/writing/article-ideas.md)。
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "主選單、品牌與頁尾連結的唯一來源：scripts/lib/layout.mjs 依此產生，scripts/verify.mjs 核對產物。2026-12 改版起主選單四項；研究、履歷放頁尾，文章公開後再把 articles.html 加進 footer。",
+  "_comment": "主選單、品牌與頁尾連結的唯一來源：scripts/lib/layout.mjs 依此產生，scripts/verify.mjs 核對產物。2026-12 改版起主選單四項；研究、履歷與文章放頁尾；沒有公開文章時，把 articles.html 從 footer 移除。",
   "menuId": "site-menu",
   "brand": {
     "href": "index.html",
@@ -15,6 +15,7 @@
   ],
   "footer": [
     { "label": "研究", "href": "research.html" },
-    { "label": "履歷", "href": "resume.html" }
+    { "label": "履歷", "href": "resume.html" },
+    { "label": "文章", "href": "articles.html" }
   ]
 }
