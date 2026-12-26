@@ -1,7 +1,7 @@
 # Design System — Sam Hung Personal Portfolio
 
 **Status:** Authoritative production design system (Preserve-and-Polish redesign)
-**Last reviewed:** 2026-08-28
+**Last reviewed:** 2026-12-26 (site redesign; see `docs/reports/2026-12-26-redesign.md`)
 **Supersedes:** the original `MASTER.md` tracked as the legacy baseline at commit `2aa3e99` (still available in Git history — this rewrite does not delete that history, only the working content of this file)
 
 > Two label types are used throughout this document:
@@ -14,9 +14,9 @@
 
 ## 1. Product / Design Principles
 
-This is a portfolio for a specific hiring search: **AI Agent / software engineering roles**, for one candidate, read primarily by recruiters (fast scan) and hiring engineers (slower, evidence-seeking read).
+This is a personal site for one person with four kinds of service (websites and tools, data analysis, AI and image recognition, maths tutoring). It is read by people who may want to hire, commission or study with Sam, and by recruiters. Plain-language copy comes first; technical depth lives on the Research, Resume and case-study pages.
 
-**[RULE] Identity anchor.** *Preserve-and-Polish.* The site must remain recognizably the current portfolio — same navigation, same hero metaphor, same portrait-led identity — refined in execution, not replaced in concept. This document is not a request for a new visual language.
+**[RULE] Identity anchor.** *Preserve-and-Polish.* The site must remain recognizably the current portfolio — same graphite and copper palette, same card style and motion, same portrait-led identity — refined in execution, not replaced in concept. This document is not a request for a new visual language.
 
 **[RULE] What this site is not.** Not an AI SaaS landing page, not an editorial/publication design, not brutalist, not a design-agency portfolio, not a cyberpunk/futuristic interface. If a proposed change's justification is "this is how AI/tech products look," that is disqualifying, not persuasive.
 
@@ -46,7 +46,8 @@ This is a boundary, not an engineering plan — see §19 for the specific files 
 - No blue → indigo → cyan (or purple) gradient system.
 - No neon accents, no glow-heavy surfaces (`box-shadow` blur used for depth is fine; blur used to simulate light-emission is not).
 - No glassmorphism as a dominant treatment (the portrait badge's `backdrop-filter` is a narrow, justified exception — see §10 — not a precedent).
-- No decorative neural-network / circuit-board / particle motifs.
+- No decorative neural-network / circuit-board / particle motifs. **Exception:** the logo's own line-and-node shape, used once beside the hero portrait (§8.1) and in the four service icons. Do not repeat it elsewhere.
+- No English eyebrow labels, technology tag rows, status badges or job titles in the page copy.
 - No warm-paper / cream editorial palette (this was evaluated and explicitly rejected during design-direction exploration).
 - No card-everything layout, no excessive pill badges, no fake-terminal decoration.
 
@@ -81,12 +82,26 @@ Light-first. **[RULE] Dark mode is Deferred** — no production dark palette is 
 
 **[RULE] Retired token.** The previous three-hue system (`--color-primary` blue / `--color-primary-2` indigo / `--color-accent` cyan) is retired. There is one accent family now (copper, two weights). See §19 for the exact CSS-variable migration this implies — this is a **Planned**, not yet implemented, change.
 
+### 3.2.1 Line, tint and ink (2026-12)
+
+| Token | Value | Usage |
+|---|---:|---|
+| `--color-line` | `#C98A6B` | Logo line beside the portrait, service icons, focus ring on ink |
+| `--color-tint` | `#EAD9CF` | The single plate behind the hero portrait |
+| `--color-ink` | `#18181B` | Dark bands: home services, home contact, closing CTA, footer |
+| `--color-ink-raised` / `--color-ink-border` | `#232327` / `#3F3F46` | Hover fill and dividers on ink |
+| `--color-on-ink` / `--color-on-ink-muted` / `--color-on-ink-accent` | `#FAFAFA` / `#C4C4CA` / `#E3A98C` | Text, secondary text, links on ink |
+
+**[RULE]** Ink bands are part of the light theme, not a dark mode. `--color-primary` text does not pass on ink; use `--color-on-ink-accent`.
+
 ### 3.3 Status colors
 
 | Token | Value | Usage |
 |---|---:|---|
 | `--color-success` | `#059669` | "Completed" status |
 | `--color-warning` | `#A16207` | "In progress" status — **revised** from `#D97706` |
+
+**2026-12:** no page shows a status, so the `.status` pill and its `--status-*` tokens are gone. The two colors stay reserved for this meaning.
 
 **[RULE] Brand accent and semantic warning are not interchangeable, and must stay visually distinguishable.**
 
@@ -139,6 +154,8 @@ The two families were previously close enough (`#9C5A3C` vs. `#D97706`) that a s
 | `--fs-3xl` | `2.5rem` (40px) | Section H2 |
 | `--fs-4xl` | `3.25rem` (52px) | Page-level H1 (non-hero) |
 
+**[RULE] Sizes in use since 2026-12:** hero 54px, page H1 40px, section H2 28px, feature-card title 24px, other card and service titles 19–20px. On phones H1 is 32px and H2 26px.
+
 Hero H1 keeps its own fluid `clamp()` rule (see §8), since it needs to respond to both viewport width and the hero's fixed-height budget — a fixed step in this table can't do that.
 
 **[RULE] `--fs-xs` moved from 12px to 13px.** This is a value change, not a rename — every existing `var(--fs-xs)` reference is unaffected structurally. It clears the 11px WCAG-adjacent floor with margin and was the single edit that resolved ~44 undersized-text instances at once.
@@ -188,108 +205,56 @@ Unchanged from the legacy system — this part was already sound.
 
 **[RULE] `--shadow-lg` and `--shadow-glow` are retired.** The legacy 24px/60px-blur shadow and the copper-tinted glow shadow are both gone. The portrait frame's shadow is reduced to `0 18px 44px rgb(var(--c-text-rgb) / 0.10)` — present but quiet.
 
-**[RULE] Elevation communicates hierarchy, not decoration.** Exactly one shadow weight differentiates Tier-1 from Tier-2/3 (see §11) — not a shadow-per-hover-state system. Hover-lift (`translateY`) is retired as the default card interaction (see §16).
+**[RULE] Elevation communicates hierarchy, not decoration.** Exactly one shadow weight differentiates Tier-1 from Tier-2/3 (see §11) — not a shadow-per-hover-state system. Hover-lift is limited to linked project cards (see §16).
 
 ---
 
 ## 7. Navigation
 
-**[RULE] Preserve the current 6 items and structure:** Home, About, Projects, Research, Articles, Resume. **Do not restructure.** (Note: this differs from the legacy doc's "recommended" list, which included Contact and omitted Articles — that recommendation is superseded; Articles is real, shipped content and stays.)
+**[RULE] Four items:** 服務 (`services.html`), 作品 (`projects.html`), 關於 (`about.html`), 聯絡 (`index.html#contact`). They come from `_src/config/nav.json`.
 
-**[RULE] Direct-contact nav affordance (new).**
-- Wide desktop: current 6 nav items + a compact, filled, **labelled** Contact action to `resume.html#contact`, 44px min-height.
-- Constrained laptop width: all 6 nav destinations are preserved — the IA does not shrink. If the labelled Contact action starts crowding the nav at this width, **collapse Contact to a 44×44 icon-only action first**, before touching anything else.
-- Mobile: existing disclosure/hamburger behavior, Contact collapses to 44×44 icon-only. (A first prototype pass shipped Contact at 198px wide on mobile and visibly crowded the header — confirmed by testing, fixed by icon-only collapse.)
+**[RULE] Pages outside the menu keep their URLs and need a visible way in:**
 
-**[RULE — three-state responsive contract, measured and now locked]** Measured against the real built nav (production logo, wordmark and font metrics, inner pages — the homepage's brandless nav is not the constraint):
+| Page | Entry points | Menu item marked active |
+|---|---|---|
+| Research | tab on 作品, footer, relevant links | 作品 |
+| Case studies | project cards | 作品 |
+| Resume | hero button, 關於, footer | 關於 |
+| Articles | footer link, added to `nav.json` once an article is published | 關於 |
 
-| Part | Measured width |
-|---|---:|
-| Brand (logo + wordmark + role line) | 295px |
-| Six nav links incl. gaps | 534px |
-| Contact — labelled | 108px |
-| Contact — icon-only | 44px |
-| `<nav>` internal menu↔Contact gap | 12px |
-| `.container` side padding | 24px each |
+**[RULE] No hamburger.** All four items stay visible at every width down to 320px and must stay on one line (`white-space: nowrap`). From 768px 聯絡 is the filled copper button; below that it is a plain item so the row fits.
 
-With `W` = media-query width (includes the scrollbar; `clientWidth` = `W − 15`):
+**[RULE]** Sticky top, 64px high, light surface, visible active state plus `aria-current`, visible focus, ≥44px targets, and a skip link as the first focusable element.
 
-| State | Range | Nav | Contact | Brand↔nav separation |
-|---|---|---|---|---|
-| **A** | `W ≥ 1041px` | 6 labelled links | labelled, 108px | ≥ 29px |
-| **B** | `965px – 1040px` | 6 labelled links | 44×44 icon-only | 18–93px |
-| **C** | `W ≤ 964px` | disclosure menu | 44×44 icon-only | n/a |
-
-Derivation: state A needs `295 + 653 = 949px` of content width and overflows the page at `W ≤ 987`; state B needs `295 + 589 = 884px` and overflows at `W ≤ 922`. Both breakpoints sit above their overflow point, so the collapse happens while the nav is merely getting tight rather than after it has already broken.
-
-**[RULE] The two collapses are independent and must not share a breakpoint.** The original implementation bound both to a single `820px` rule; their real failure points are ~140px apart, which left `821–987px` overflowing horizontally on every page. Contact collapses to icon-only ~76px before the disclosure menu takes over.
-
-**[RULE] The icon-only state hides the label with the clip technique, never `display:none`** — the accessible name "Contact" must stay in the accessibility tree. The envelope glyph carries `aria-hidden="true"`.
-
-**[CI]** `checkNavConfig` verifies rendered nav items match `_src/config/nav.json`. `checkSharedShellIntegrity` verifies the nav markup has one generating source. `checkStructuralHtml` verifies `aria-controls`/`aria-expanded` on the mobile toggle. **[CI — Phase 4B.3]** Every page `renderPage()` produces (hand-written and Notion-generated alike) carries a `<!-- shell:<hash> -->` signature derived from the current nav/head/footer partials and `nav.json`; `checkShellFreshness` fails the build if a committed page's signature doesn't match the current one — this is what catches an out-of-date shell on `articles.html`/`articles/*.html`, which `build.mjs --check` cannot see since they aren't produced by `build.mjs`.
-
-**[RULE]** Sticky top, light translucent surface, visible active state, `:focus-visible` on every link, ≥44px tap targets — unchanged from legacy, still correct.
+**[CI]** `checkNavConfig`, `checkSharedShellIntegrity` and `checkShellFreshness` keep every page's menu in step with `nav.json` and the shared partials.
 
 ---
 
 ## 8. Hero
 
-**[RULE] Structure — final.**
-
-```
-LEFT                          RIGHT
-eyebrow / role                large portrait (sole visual anchor)
-headline                      availability bar (bottom-integrated)
-supporting line
-proof credentials
-CTA row (primary/secondary/tertiary)
-```
-
-**[RULE] Permanently removed, do not restore:** the three right-column bento cards (FOCUS / CV / DATA) and the "AI Agents · Computer Vision · Data Systems" tag line. The portrait is the sole right-column anchor. This was tested with the cards removed and confirmed as a genuine improvement — the cards were the strongest remaining dashboard/SaaS-template signal in the hero, and their content was already redundant with Projects/Research/Skills.
-
-**[RULE] Final hero copy.**
-
-```
-Eyebrow:    AI Agent Engineer · Applied Mathematics
-Headline:   用數學思維建構軟體，
-            用工程實作落地 AI
-Supporting: 將研究、資料與模型轉化為可驗證、可部署的軟體系統。
-```
-
-No marketing language, no headline padding. The supporting line was specifically chosen to make a claim the headline doesn't already make (verifiable/deployable systems), not to restate it — the earlier prototype pairing of this headline with the old bio paragraph was rejected for exactly that redundancy.
-
-**[RULE] Legacy tagline — retired from Hero, preserved as secondary brand copy.** The original tagline, `「用應用數學與工程能力，打造可落地的 AI Agent、資料分析與電腦視覺系統。」`, is **not** the Hero headline and must never appear alongside the locked headline in the Hero. It remains genuinely useful copy and may be reused elsewhere — an About-page introduction, a meta-description/SEO summary — as a *single* standalone statement in that context, not as a second Hero line.
-
-**[RULE] CTA hierarchy.**
-
-| Priority | Label | Target |
-|---|---|---|
-| Primary | View Projects | `projects.html` |
-| Secondary | Contact Me | `resume.html#contact` |
-| Tertiary | Download Resume | `assets/files/resume.pdf` |
-
-Weight expressed through fill/size/font-weight, not just position — legacy shipped these at inverted widths (tertiary widest at 187px vs primary's 159px). Target proportions: primary filled and widest, secondary outlined, tertiary a plain text link with no icon.
+**[RULE] Content:** greeting with name, one-line positioning, one line of background, two buttons (與我聯絡 / 我的履歷), portrait. No eyebrow, job title, availability bar or credential pills.
 
 ### 8.1 Portrait
 
-**[RULE]** ~470px wide desktop (**+20% over the legacy 390px**), 4:5 aspect ratio, `--radius-xl` frame, quiet neutral-tinted border (not the legacy's copper/rainbow gradient border), shadow per §6. Scales to ~415px on short-viewport laptops (see §17), full-width capped ~400px on mobile.
+**[RULE]** The frame comes from the logo: a rounded rectangle with 30° cuts at top right and bottom left, a white border, one soft shadow, one tinted plate behind it, and one copper line with two nodes that follows the cut edge. The line enters from the left edge of the page and meets the lower-left cut.
 
-### 8.2 Availability treatment
+- Drawn as one SVG on a 520×640 grid; the photo is an `<img>` clipped with `clip-path: url(#portrait-clip)`, so alt text, `srcset` and lazy decoding still work.
+- Change the shape in `_src/pages/index.html` (frame path and `#portrait-clip` must match), sizes in `.portrait*` in `css/style.css`.
+- The About page has no photo. It shows the original "At a Glance" table (`.profile-snapshot`); separators stay at the end of a line when items wrap. The angled frame is for the hero and share image only.
 
-**[RULE]** Integrated bottom bar flush to the portrait's edges (not a floating inset pill) — radius matches the photo's bottom corners, hairline top border, no shadow, 44px min-height. `backdrop-filter` may remain here; this is the one sanctioned glassmorphism exception in the whole system (§2), justified because it sits directly on a photograph, not on a content surface.
+### 8.2 Viewport behaviour
 
-### 8.3 Viewport behavior
+**[RULE] The hero ends exactly at the bottom of the first screen on every size.** The height is `100svh - var(--nav-h)`; the portrait scales inside the remaining space with container query units. The services band must not show before scrolling.
 
-**[RULE] Deliberate full-first-screen hero on desktop/laptop.** `min-height: calc(100dvh - var(--nav-h))` (with `svh`/`vh` fallback) — this structure already exists in the codebase; it is not being rebuilt, only having its internal rhythm refined (spacing converted to `clamp()` viewport-relative values instead of fixed gaps). **The next section must not be visible on initial load** at desktop/laptop sizes.
+- Landscape: text left, portrait right. From 1600px wide and 950px tall the portrait column widens.
+- Portrait orientation up to 1099px: text on top, portrait below.
 
-Verified exact at two sizes during prototyping:
+### 8.3 Inner page heroes (2026-12-27)
 
-| Viewport | Hero height | Next section starts at | Overhang |
-|---|---:|---:|---:|
-| 1440×900 | 836px | 900px | 0px |
-| 1366×768 | 704px | 768px | 0px |
-
-**[RULE] Mobile releases the constraint.** Readability takes priority over filling the viewport; the hero is allowed to exceed one screen height on mobile without penalty.
+- **Work and Research** are two tabs of one page family and share `.page-hero--works`: same height at every width, tabs pinned to the bottom, `research_bg.webp` on the right only (hidden at ≤720px). The height is `--works-hero-h`, taken from Research, the longer text. Re-measure both pages after changing either text.
+- **Services** has four cards (`.service-jump`, icon directly above title, no arrow) that jump to each section: 4 in a row from 1024px, 2×2 with descriptions from 640px, 2×2 with title only on phones.
+- **Long lists and prose** on Resume and Research use `.split--aside`: heading on the left, content on the right from 900px, stacked below that.
+- Checked at 24 sizes from 320×480 to 2560×1440 on 2026-12-26: 0px difference.
 
 ---
 
@@ -307,6 +272,8 @@ Verified exact at two sizes during prototyping:
 
 ## 10. Credentials (Proof Pills)
 
+**Status 2026-12: the pill treatment is not used on any page.** Credentials are plain text on Home, About and Resume. The rules below apply only if pills return.
+
 **[RULE] Preserve all real credential content** (location, degree, award, availability status) — this is genuine, earned content and none of it is decorative.
 
 **[RULE] Quiet visual treatment.** Transparent fill, hairline neutral border (not `--color-border`'s full-strength card treatment), `--radius-sm`, no shadow, `--fs-sm` text in `--color-text`. Copper is used **only** on the pill's icon, never as a fill or border color for the pill itself — this is what separates a credential chip from a generic SaaS feature-pill.
@@ -314,6 +281,15 @@ Verified exact at two sizes during prototyping:
 ---
 
 ## 11. Project System
+
+**Status 2026-12.** Two card forms are in use, both keeping the original border, radius, shadow and thumbnail style:
+
+- **Feature card** (`.project-feature`): image left, text right. Used for 順路 on Home, and for 網站與工具 and 競賽 on 作品.
+- **Card** (`.card.project-card`): 16:9 image on top. Used for the other three on Home and for 研究 on 作品.
+
+Each card has kind, title, one or two plain sentences, and one main link; 作品 adds Sam's role and one secondary link. No technology tags or status badges. On Home the whole card is clickable through `.is-linked`; the link itself stays the only focus stop. From 768 to 1023px the CareerHack card spans the row. Personal tools without public access show text only.
+
+The tier table below is the earlier specification and still explains how weight is expressed.
 
 **[RULE] Three intentional tiers**, differentiated by spacing, border weight, radius, elevation, and content density — never by decoration alone.
 
@@ -334,6 +310,8 @@ Verified exact at two sizes during prototyping:
 ---
 
 ## 12. Project Imagery
+
+**2026-12:** CareerHack uses the team award photo, cropped to 16:9 (`previews/CareerHack.webp`). The earlier "C → Rust" type image is retired.
 
 **[RULE] Two legitimate states only.**
 
@@ -379,26 +357,27 @@ Requirements:
 
 ## 15. Contact
 
-**[RULE] Direct contact is a core conversion path.** It must also give deterministic browser feedback instead of depending entirely on whether the visitor configured a desktop mail handler.
+**[RULE]** 聯絡 always leads to the contact band on Home (`index.html#contact`), where the address is visible text and three common reasons for writing open a mail with a matching subject.
 
-- **Navigation and general Home CTAs:** route to `resume.html#contact`, where Email, GitHub and LinkedIn are visible choices.
-- **Explicit Email links:** retain `mailto:` and prefill the recipient and a short subject. Keep the address visible so it can still be copied when no default mail application is configured.
-- **Avoid duplicate actions:** the Resume contact section does not need a separate “寄信給我” button beside an already fully clickable Email row.
-- Desktop nav: compact filled Contact pill, 44px min-height.
-- Mobile nav: 44×44 icon-only Contact target.
-- Hero Contact stays **secondary** to View Projects — contact is important, but action on real work is the primary ask.
+- Service pages use `mailto:` links with a subject for that service.
+- Services, Work, Research, About and Resume all end with the same dark `.cta-band`. On Resume it carries `#contact`, with GitHub and LinkedIn beside the mail button.
+- There is no contact form. Do not add one without a working backend.
 
-**[CI]** `checkStructuralHtml` will continue to verify internal links resolve; a `mailto:` target is external to that check by nature — no gate currently confirms the address itself is correct. Manual verification required whenever the address changes.
+**[CI]** `checkStructuralHtml` verifies internal links; it cannot verify the address itself.
 
 ---
 
 ## 16. Motion
 
-**[RULE] Functional feedback only.** Color/border transitions on hover and focus, nothing else, ~150ms.
+**[RULE] Quiet and functional.** Kept from the original site by request (2026-12):
+
+- Cards below the first screen fade in once while scrolling. Content is visible by default; `js/main.js` adds `is-armed` only to `.reveal` items that start below the fold, then removes it. No JavaScript, reduced motion, or printing means everything is simply visible.
+- Linked project cards lift 4px and their image scales to 1.02 on hover, on devices with hover only.
+- The hero and page headers never fade in.
 
 **[RULE] Explicitly retired:**
 - Scroll-reveal as a dependency for seeing content (`.reveal { opacity: 0 }` with no `<noscript>` fallback — confirmed during audit: with JS disabled, all 14 reveal-gated elements on the homepage stay invisible. This is a real defect, not a style preference, and must be fixed regardless of the motion-philosophy decision: either remove scroll-reveal entirely, or ship a `<noscript>` rule forcing `opacity:1`.)
-- Hover-lift (`translateY`) as the default card/button interaction.
+- Hover-lift on buttons and on cards that are not links.
 - Parallax.
 - Animated percentage bars (moot once §13 ships, but stated explicitly).
 - Animating layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`) for any reason — animate `transform`/`opacity` only.
@@ -412,6 +391,16 @@ Requirements:
 ## 17. Responsive Contract
 
 **[RULE] Replace the legacy's three uncoordinated breakpoints** (900px / 820px / 720px, each governing different, unrelated concerns with no documented relationship) **with one explicit structural boundary plus a documented height refinement layer.**
+
+### 17.0 Bands in use since 2026-12
+
+| Range | Layout |
+|---|---|
+| ≥1024px | Desktop layout; services in 4 columns, Home cards in 3 |
+| 768–1023px | Services 2×2, Home cards in 2, CareerHack spans the row; hero follows orientation (§8.2) |
+| ≤767px | Single column; menu items stay visible, 聯絡 loses its button fill |
+
+No page may scroll sideways at 320px or wider. Sections 17.1–17.3 describe the previous six-item layout and are kept as history.
 
 ### 17.1 Width bands
 
@@ -438,6 +427,7 @@ The separate 820px nav-only and 720px type/hero-polish breakpoints are folded in
 **[RULE] Baseline (all of the below, no exceptions without a written, reviewed reason):**
 
 - WCAG AA contrast — 4.5:1 normal text, 3.0:1 large text/UI (§3.4).
+- Small icons are inline SVG from `scripts/lib/icons.mjs` (`.icon`): they inherit text size and color and are `aria-hidden`; no external icon library.
 - ≥44×44px interactive targets, everywhere, including footer/social icons and card footer links (the legacy site shipped several at 20–32px; all confirmed fixed in prototype).
 - Valid `aria-controls`/`id` relationships on toggles.
 - Visible `:focus-visible` on every interactive element.
@@ -465,6 +455,8 @@ Everything else in this document (touch-target size, heading-skip detection, mot
 ---
 
 ## 19. Known Conflicts With Current Code/Config
+
+> **2026-12-26:** items 1–7 below are resolved or no longer apply. The logo is still a raster image (`logo.webp`); a vector file is still wanted. Style rules that no page used (eyebrow, status pill, bento, feature, form, CTA panel, live dot and related tokens) were deleted on 2026-12-26; restore them from Git history if one is needed again.
 
 This section exists so implementation doesn't silently drift from this document. Nothing below is a design ambiguity — these are places where **today's code still reflects the old system** and must change to match what §3–§17 specify.
 
@@ -499,7 +491,7 @@ This section exists so implementation doesn't silently drift from this document.
 - Evaluation numbers on that page are subject to the same no-fabrication rule as §11: omit the slot rather than invent a figure.
 - Case-study scope is separate from featured status: **Featured Project ≠ Case Study.** `DetectionData_Engine` stays a Featured Project unless and until a case study is explicitly commissioned.
 - **Case-study route convention (shipped):** `case-studies/<slug>.html`, authored in `_src/pages/case-studies/` and generated by `build.mjs`, which now walks `_src/pages/` recursively and derives `pathPrefix` from directory depth. No router, no framework. `Yolo-System` is the first one; the thesis (research) is the other planned one.
-- **[RULE] A "View Case Study" CTA renders only when a real page exists.** It is driven by an optional `caseStudy` field on the project record in `js/data.js` — a project without that field falls back to "View Project" pointing at its `projects.html` anchor. Never hardcode the label.
+- **[RULE] A case-study link appears only when a real page exists.** Links are the `links` array on the project record in `js/data.js`; the first is the main link.
 
 **Content, not layout:**
 - Whether a verified metric exists for the current Tier-1 featured project. §11 explicitly allows the metric line to be omitted rather than fabricated — do not invent a number to fill the slot.

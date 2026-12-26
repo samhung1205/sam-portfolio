@@ -1,32 +1,27 @@
 <!--meta
 {
-  "title": "Resume · Sam Hung",
+  "title": "履歷 · Sam Hung",
   "description": "洪紹鈞（Sam Hung）的履歷：AI 與軟體工程能力、專案經驗、教育背景與聯絡方式。"
 }
 -->
     <!-- ===== Positioning + Primary actions ===== -->
     <section class="section page-hero page-hero--resume">
-      <div class="container reveal">
-        <span class="section-eyebrow">Resume</span>
+      <div class="container">
         <h1>洪紹鈞 · Sam Hung</h1>
         <p class="page-intro resume-summary">
-          應用數學背景的軟體與 AI 工程師。目前的主力是把研究階段的原型
-          變成能維護的系統——包含將一支耦合的 PySide6 桌面程式重構成
-          桌面與 Web 共用同一組 FastAPI 後端的偵測平台。
-          偏好先把邊界與資料流理清楚，再談功能。
+          應用數學背景，目前的主力是把研究階段的原型變成能維護的系統——包含將一支耦合的 PySide6 桌面程式重構成桌面與 Web 共用同一組 FastAPI 後端的偵測平台。偏好先把邊界與資料流理清楚，再談功能。
         </p>
         <ul class="resume-facts">
-          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Taiwan</li>
-          <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 數學建模與科學計算碩士班在學 · 論文已完成</li>
-          <li><i class="fa-solid fa-trophy" aria-hidden="true"></i> TSMC IT CareerHack 冠軍</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 開放工作機會</li>
+          <li>{{icon:location-dot}} Taiwan</li>
+          <li>{{icon:graduation-cap}} 數學建模與科學計算碩士班在學 · 論文已完成</li>
+          <li>{{icon:trophy}} TSMC IT CareerHack 冠軍</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn--primary" href="{{resumeUrl}}" download>
-            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> 下載 PDF 履歷
+            {{icon:file-arrow-down}} 下載 PDF 履歷
           </a>
           <a class="btn btn--ghost" href="#contact">
-            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> 聯絡方式
+            {{icon:paper-plane}} 聯絡方式
           </a>
         </div>
       </div>
@@ -36,69 +31,71 @@
     <section class="section section--alt">
       <div class="container">
         <header class="section-header reveal">
-          <span class="section-eyebrow">Skills</span>
           <h2>技術能力</h2>
-          <p>每一組都附上實際用在哪個專案，可以直接到 Projects 對照原始碼。</p>
+          <p>每一組都附上實際用在哪個專案，可以直接到作品頁對照原始碼。</p>
         </header>
-        <div class="skill-groups" data-render="skills-groups"><!-- JS 渲染 --></div>
+        <div class="skill-groups" data-render="skills-groups">
+{{data:skills-groups}}
+        </div>
       </div>
     </section>
 
     <!-- ===== Experience ===== -->
     <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Experience</span>
-          <h2>經驗</h2>
-        </header>
-        <div class="timeline" data-render="resume-experience"><!-- JS 渲染 --></div>
+      <div class="container split split--aside">
+        <h2 class="reveal">經驗</h2>
+        <div>
+        <div class="timeline" data-render="resume-experience">
+{{data:resume-experience}}
+        </div>
 
         <div class="btn-row reveal">
           <a class="btn btn--ghost" href="case-studies/yolo-system.html">
-            YOLO System 案例研究 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            YOLO System 案例研究 {{icon:arrow-right}}
           </a>
           <a class="btn btn--ghost" href="projects.html">
-            所有專案 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            全部作品 {{icon:arrow-right}}
           </a>
+        </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Education ===== -->
     <section class="section section--alt">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Education</span>
-          <h2>教育背景</h2>
-        </header>
-        <div class="timeline" data-render="resume-education"><!-- JS 渲染 --></div>
+      <div class="container split split--aside">
+        <h2 class="reveal">教育背景</h2>
+        <div>
+        <div class="timeline" data-render="resume-education">
+{{data:resume-education}}
+        </div>
+        </div>
       </div>
     </section>
 
     <!-- ===== Awards ===== -->
     <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Awards</span>
-          <h2>獲獎</h2>
-        </header>
-        <div class="timeline" data-render="resume-awards"><!-- JS 渲染 --></div>
+      <div class="container split split--aside" id="awards">
+        <h2 class="reveal">獲獎</h2>
+        <div>
+        <div class="timeline" data-render="resume-awards">
+{{data:resume-awards}}
+        </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section class="section section--alt" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="reveal">
-            <span class="section-eyebrow">Contact</span>
-            <h2>聯絡我</h2>
-            <p>
-              合作邀約、面試機會或技術討論都歡迎。Email 回覆最快；
-              專案細節也可以直接到 GitHub 的對應 repo 留言。
-            </p>
-          </div>
-          <ul class="contact-list reveal" data-render="contact-list"><!-- JS 渲染 --></ul>
+    <!-- ===== 聯絡 ===== -->
+    <section class="section section--ink section--compact" id="contact">
+      <div class="container cta-band">
+        <div>
+          <h2>聯絡我</h2>
+          <p>合作邀約、面試機會或技術討論都歡迎。Email 回覆最快；專案細節也可以直接到 GitHub 的對應 repo 留言。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">寫信給我</a>
+          <a class="btn btn--ghost" href="https://github.com/samhung1205" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/sam-hung05" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </section>

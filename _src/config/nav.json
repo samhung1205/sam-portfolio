@@ -1,24 +1,20 @@
 {
-  "_comment": "Declared navigation + brand. Single source of truth: scripts/lib/layout.mjs GENERATES the nav from this file, and (from Commit 3) scripts/verify.mjs asserts the built output matches it. Phase 3 IA changes are edited here only - no verifier logic changes required.",
+  "_comment": "主選單、品牌與頁尾連結的唯一來源：scripts/lib/layout.mjs 依此產生，scripts/verify.mjs 核對產物。2026-12 改版起主選單四項；研究、履歷放頁尾，文章公開後再把 articles.html 加進 footer。",
   "menuId": "site-menu",
   "brand": {
     "href": "index.html",
-    "ariaLabel": "Back to homepage",
-    "logo": "assets/images/logo.png",
-    "logoAlt": "Sam logo",
-    "name": "Sam Hung",
-    "role": "AI Agent Engineer"
-  },
-  "contact": {
-    "href": "resume.html#contact",
-    "label": "Contact"
+    "ariaLabel": "Sam Hung，回到首頁",
+    "logo": "assets/images/logo.webp",
+    "name": "Sam Hung"
   },
   "items": [
-    { "label": "Home",     "href": "index.html" },
-    { "label": "About",    "href": "about.html" },
-    { "label": "Projects", "href": "projects.html" },
-    { "label": "Research", "href": "research.html" },
-    { "label": "Articles", "href": "articles.html" },
-    { "label": "Resume",   "href": "resume.html" }
+    { "label": "服務", "href": "services.html" },
+    { "label": "作品", "href": "projects.html" },
+    { "label": "關於", "href": "about.html" },
+    { "label": "聯絡", "href": "index.html#contact" }
+  ],
+  "footer": [
+    { "label": "研究", "href": "research.html" },
+    { "label": "履歷", "href": "resume.html" }
   ]
 }

@@ -1,47 +1,44 @@
 <!--meta
 {
-  "title": "Research · Sam Hung",
-  "description": "研究成果：跨域港口與機場目標偵測碩士論文（2026 年 9 月完成），以及 agent 系統的可驗證性探索。"
+  "title": "研究 · Sam Hung",
+  "description": "研究成果：跨域港口與機場目標偵測碩士論文，2026 年 9 月完成，附摘要與全文。"
 }
 -->
     <!-- ===== Research Focus ===== -->
-    <section class="section page-hero page-hero--research">
-      <div class="container reveal">
-        <span class="section-eyebrow">Research</span>
+    <section class="section page-hero page-hero--works">
+      <div class="container">
         <h1>研究</h1>
         <p class="page-intro research-lede">
           我關心的問題是：一個模型或一套系統，怎麼證明它真的有效。
-          已完成的碩士論文聚焦跨域港口與機場目標偵測；另一條持續探索的方向是 agent 回答的可驗證性。
+          碩士論文聚焦跨域港口與機場目標偵測，已於 2026 年 9 月完成。
         </p>
-        <p class="research-scope">
+        <p class="page-scope">
           這一頁講的是「在研究什麼、怎麼驗證」；把它做成軟體的部分在
-          <a href="projects.html">Projects</a>。
+          <a href="projects.html">作品頁</a>。
         </p>
-      </div>
-    </section>
-
-    <!-- ===== Research Work ===== -->
-    <section class="section section--alt">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Research Work</span>
-          <h2>研究成果與持續探索</h2>
-          <p>碩士論文已完成並提供全文；agent 回答可驗證性仍在持續探索。</p>
-        </header>
-
-        <div class="grid grid--2" data-render="research-grid"><!-- JS 渲染 --></div>
+        <nav class="page-tabs" aria-label="作品分類">
+          <a href="projects.html">全部作品</a>
+          <a href="research.html" aria-current="page">研究</a>
+        </nav>
       </div>
     </section>
 
     <!-- ===== Completed Thesis Overview ===== -->
-    <section class="section" id="thesis-overview">
+    <section class="section section--alt" id="thesis-overview">
       <div class="container">
-        <div class="about-prose reveal">
-          <h2>碩士論文：跨域港口與機場目標偵測</h2>
+        <div class="split split--aside">
+          <div class="reveal">
+          <h2>碩士論文：<wbr>跨域港口與<wbr>機場目標偵測</h2>
           <p>
             <strong>完整題目：</strong>跨域港口與機場目標偵測：YOLO11 模組變體、資料增強與圖形化介面研究支援系統。<br />
             國立陽明交通大學 · 數學建模與科學計算 · 2026 年 9 月完成。
           </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="assets/files/Thesis.pdf" target="_blank" rel="noopener">閱讀完整論文（PDF，約 15 MB）</a>
+            <a class="btn btn--ghost" href="assets/files/Thesis.pdf" download>下載論文 PDF</a>
+          </div>
+          </div>
+          <div class="prose reveal">
           <h3>研究問題與方法</h3>
           <p>
             港口與機場影像的目標尺度、密度與背景差異很大。我以四類港口與三類機場目標建立七類跨域偵測設定，
@@ -64,9 +61,6 @@
             GUI 功能驗證不等同已證明使用效率或部署成熟度。
           </p>
           <p class="research-note">以上摘要依論文摘要、第 5 章與第 6 章整理。完整方法、結果表格與限制請見全文。</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="assets/files/Thesis.pdf" target="_blank" rel="noopener">閱讀完整論文（PDF，約 15 MB）</a>
-            <a class="btn btn--ghost" href="assets/files/Thesis.pdf" download>下載論文 PDF</a>
           </div>
         </div>
       </div>
@@ -76,7 +70,6 @@
     <section class="section">
       <div class="container">
         <header class="section-header reveal">
-          <span class="section-eyebrow">Methods</span>
           <h2>我怎麼判斷一個結果算不算數</h2>
         </header>
 
@@ -95,13 +88,6 @@
               我花更多時間在標註一致性、難例標記與資料集檢查上——這也是我另外做一套資料工程工具的原因。
             </p>
           </article>
-          <article class="principle reveal">
-            <h3>會捏造的輸出要有辦法抓出來</h3>
-            <p>
-              語言模型的回答沒辦法用單元測試斷言，所以我改成用一組設計過的案例去檢查它的接地程度：
-              有沒有引用不存在的數值、該提醒人工複核時有沒有提醒。
-            </p>
-          </article>
         </div>
       </div>
     </section>
@@ -110,11 +96,10 @@
     <section class="section section--alt">
       <div class="container">
         <header class="section-header reveal">
-          <span class="section-eyebrow">Related Engineering Work</span>
           <h2>支撐研究的工程產出</h2>
           <p class="research-note">
             以下是為了讓研究跑得動而做的系統與工具。
-            它們是研究的<strong>支撐工具</strong>，不是研究成果本身；完整的工程說明在 Projects。
+            它們是研究的<strong>支撐工具</strong>，不是研究成果本身；完整的工程說明在作品頁。
           </p>
         </header>
 
@@ -126,32 +111,32 @@
             </div>
             <div class="artifact__links">
               <a href="case-studies/yolo-system.html">案例研究</a>
-              <a href="projects.html#project-yolo-system">專案頁</a>
+              <a href="projects.html#project-yolo-system">作品頁</a>
             </div>
           </li>
           <li class="artifact">
             <div class="artifact__body">
               <h3 class="artifact__title">SDDE (DetectionData_Engine)</h3>
-              <p>標註、YOLO 格式匯入匯出、prediction review 與資料集品質檢查的工作台，處理訓練資料的一致性。</p>
+              <p>標註、YOLO 格式匯入匯出、模型結果複核與資料集品質檢查的工作台，處理訓練資料的一致性。</p>
             </div>
             <div class="artifact__links">
-              <a href="projects.html#project-detection-data-engine">專案頁</a>
+              <a href="projects.html#project-detection-data-engine">作品頁</a>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="section">
-      <div class="container reveal text-center">
-        <h2>想討論研究主題？</h2>
-        <p class="content-narrow content-narrow--center">
-          多尺度偵測、資料品質或 agent 評估，都歡迎來信聊聊。
-        </p>
-        <div class="btn-row btn-row--center">
-          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">聯絡我</a>
-          <a class="btn btn--ghost" href="projects.html">看相關專案</a>
+    <!-- ===== 聯絡 ===== -->
+    <section class="section section--ink section--compact">
+      <div class="container cta-band">
+        <div>
+          <h2>想討論研究主題？</h2>
+          <p>多尺度偵測或資料品質的問題，都歡迎來信聊聊。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">寫信給我</a>
+          <a class="btn btn--ghost" href="projects.html">看相關作品</a>
         </div>
       </div>
     </section>

@@ -1,167 +1,210 @@
 <!DOCTYPE html>
-<!-- shell:064a096488 -->
+<!-- shell:e139f45ec1 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sam Hung</title>
-  <meta name="description" content="Sam Hung 是應用數學背景的 AI Agent 與軟體工程師，展示 AI Agent、電腦視覺、推薦系統與資料分析專案。" />
+  <title>洪紹鈞 Sam Hung</title>
+  <meta name="description" content="我是洪紹鈞，把複雜的資料和 AI，做成看得懂、查得到依據的工具。這裡有我的作品、服務項目和聯絡方式。" />
   <link rel="canonical" href="https://samhung1205.github.io/sam-portfolio/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sam Hung" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="Sam Hung" />
-  <meta property="og:description" content="Sam Hung 是應用數學背景的 AI Agent 與軟體工程師，展示 AI Agent、電腦視覺、推薦系統與資料分析專案。" />
+  <meta property="og:title" content="洪紹鈞 Sam Hung" />
+  <meta property="og:description" content="我是洪紹鈞，把複雜的資料和 AI，做成看得懂、查得到依據的工具。這裡有我的作品、服務項目和聯絡方式。" />
   <meta property="og:url" content="https://samhung1205.github.io/sam-portfolio/" />
+  <meta property="og:image" content="https://samhung1205.github.io/sam-portfolio/assets/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="你好，我是洪紹鈞。我把複雜的資料和 AI，做成看得懂、查得到依據的工具。" />
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Sam Hung" />
-  <meta name="twitter:description" content="Sam Hung 是應用數學背景的 AI Agent 與軟體工程師，展示 AI Agent、電腦視覺、推薦系統與資料分析專案。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="洪紹鈞 Sam Hung" />
+  <meta name="twitter:description" content="我是洪紹鈞，把複雜的資料和 AI，做成看得懂、查得到依據的工具。這裡有我的作品、服務項目和聯絡方式。" />
+  <meta name="twitter:image" content="https://samhung1205.github.io/sam-portfolio/assets/images/share.jpg" />
 
-  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=750d57212a" />
-  <!-- JS 失敗時內容仍須可見（design-system/MASTER.md §16）：.reveal /
-       .fade-in 預設 opacity:0，只有 initReveal() 的 IntersectionObserver
-       會補上 is-visible。沒有 JS 就永遠是 0，此處強制蓋回可見。 -->
-  <noscript><style>.reveal,.fade-in{opacity:1 !important;transform:none !important;}</style></noscript>
+  <link rel="stylesheet" href="css/style.css?v=69087289e5" />
 </head>
 <body>
   <!-- ===== Navigation ===== -->
+  <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="nav">
     <div class="container nav__inner">
-      <a class="nav__brand" href="index.html" aria-label="Back to homepage">
-        <img class="nav__logo" src="assets/images/logo.png" alt="Sam logo" />
-        <span class="nav__brand-text"></span>
+      <a class="nav__brand" href="index.html" aria-label="Sam Hung，回到首頁">
+        <img class="nav__logo" src="assets/images/logo.webp" alt="" width="116" height="156" />
+        <span class="nav__brand-text">Sam Hung</span>
       </a>
-      <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
-      <nav aria-label="Primary navigation">
+      <nav aria-label="主選單">
         <ul class="nav__menu" id="site-menu">
-          <li><a class="nav__link" href="index.html">Home</a></li>
-          <li><a class="nav__link" href="about.html">About</a></li>
-          <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="research.html">Research</a></li>
-          <li><a class="nav__link" href="articles.html">Articles</a></li>
-          <li><a class="nav__link" href="resume.html">Resume</a></li>
+          <li><a class="nav__link" href="services.html">服務</a></li>
+          <li><a class="nav__link" href="projects.html">作品</a></li>
+          <li><a class="nav__link" href="about.html">關於</a></li>
+          <li><a class="nav__link" href="index.html#contact">聯絡</a></li>
         </ul>
-        <a class="nav__cta" href="resume.html#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- ===== Hero Section ===== -->
+  <main id="main">
+    <!-- ===== 開場 ===== -->
     <section class="hero hero--home">
       <div class="container hero__grid">
-        <div class="hero__content fade-in">
-          <div class="hero__eyebrow">AI Agent Engineer · Applied Mathematics</div>
-          <h1 class="hero__title">
-            <span class="hero__title-line">用數學思維建構軟體，</span><br /><span class="hero__title-line">用工程實作落地 AI</span>
-          </h1>
-          <p class="hero__subtitle">
-            將研究、資料與模型轉化為可驗證、可部署的軟體系統。
-          </p>
-
-          <div class="proof-grid" data-render="hero-proof">
-            <span class="proof-pill"><i class="fa-solid fa-location-dot"></i> Taiwan</span>
-            <span class="proof-pill"><i class="fa-solid fa-graduation-cap"></i> M.S. Candidate</span>
-            <span class="proof-pill"><span class="live-dot"></span>Open to opportunities</span>
-          </div>
-
+        <div class="hero__content">
+          <h1 class="hero__title">你好，<span class="nowrap">我是洪紹鈞</span></h1>
+          <p class="hero__subtitle">我把複雜的資料和 AI，做成看得懂、<span class="nowrap">查得到依據的工具。</span></p>
+          <p class="hero__note">應用數學背景，目前就讀陽明交大碩士班</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="projects.html">
-              <i class="fa-solid fa-folder-open"></i> View Projects
-            </a>
-            <a class="btn btn--ghost" href="resume.html#contact">
-              <i class="fa-solid fa-paper-plane"></i> Contact Me
-            </a>
-            <a class="btn btn--text" href="assets/files/resume.pdf?v=206e4f5523" download>
-              <i class="fa-solid fa-file-arrow-down"></i> Download Resume
-            </a>
+            <a class="btn btn--primary" href="#contact">與我聯絡</a>
+            <a class="btn btn--ghost" href="resume.html">我的履歷</a>
           </div>
         </div>
 
-        <aside class="hero__visual fade-in" aria-label="Sam Hung profile highlights">
-          <div class="portrait-card">
-            <img class="hero__photo" src="assets/images/me.jpeg" alt="Sam Hung portrait" />
-            <div class="portrait-card__badge">
-              <span class="live-dot"></span>
-              Available for AI / SWE roles
-            </div>
-          </div>
-        </aside>
+        <!-- 人像：斜切角與線條取自 logo 的 30 度角；銅色線條全站只在這裡出現一次。 -->
+        <div class="hero__visual">
+          <figure class="portrait">
+            <svg class="portrait__art" viewBox="0 0 520 640" fill="none" aria-hidden="true">
+              <defs>
+                <clipPath id="portrait-clip" clipPathUnits="objectBoundingBox"><path d="M0 0.03333Q0 0 0.04186 0L0.6093 0Q0.65116 0 0.68742 0.01667L0.96375 0.14371Q1 0.16038 1 0.19371L1 0.96667Q1 1 0.95814 1L0.3907 1Q0.34884 1 0.31258 0.98333L0.03625 0.85629Q0 0.83962 0 0.80629Z" /></clipPath>
+                <filter id="portrait-shadow" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow class="portrait__flood" dx="0" dy="18" stdDeviation="20" /></filter>
+              </defs>
+              <path class="portrait__line" d="M-2600 646H-58L102 553.6" />
+              <path class="portrait__plate" d="M46 68Q46 42 72 42L300 42Q326 42 348.5 55L453.5 115.6Q476 128.6 476 154.6L476 556Q476 582 450 582L222 582Q196 582 173.5 569L68.5 508.4Q46 495.4 46 469.4Z" />
+              <path class="portrait__line" d="M334 20L500 115.8V322" />
+              <circle class="portrait__node" cx="334" cy="20" r="12" />
+              <circle class="portrait__node" cx="500" cy="322" r="12" />
+              <path class="portrait__frame" filter="url(#portrait-shadow)" d="M3 89Q3 63 29 63L271 63Q297 63 319.5 76L428.5 138.9Q451 151.9 451 177.9L451 595Q451 621 425 621L183 621Q157 621 134.5 608L25.5 545.1Q3 532.1 3 506.1Z" />
+            </svg>
+            <img class="portrait__photo" src="assets/images/portrait.webp" srcset="assets/images/portrait-440.webp 440w, assets/images/portrait.webp 1080w" sizes="(max-width: 1099px) 70vw, 500px" width="1080" height="1350" alt="洪紹鈞穿棕色外套，面向鏡頭微笑" fetchpriority="high" />
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Skills Snapshot ===== -->
-    <section class="section section--alt section--compact">
+    <!-- ===== 服務項目 ===== -->
+    <section class="section section--ink section--compact" id="services" aria-labelledby="services-title">
       <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Positioning</span>
-          <h2>數學訓練轉成可落地 AI 與軟體系統</h2>
-          <p>從問題建模、資料分析、模型實驗到前端展示，讓研究想法與工程實作能被看見、被驗證、被使用。</p>
+        <header class="section-bar">
+          <h2 id="services-title">服務項目</h2>
         </header>
-        <div class="bento-grid" data-render="core-grid"><!-- JS 渲染 --></div>
-      </div>
-    </section>
-
-    <!-- ===== Featured Projects ===== -->
-    <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Featured Projects</span>
-          <h2>精選專案：從資料、模型到可用系統</h2>
-          <p>從 AI 偵測平台到船舶資料工程工作台——每個精選專案都拆解成可實作、可驗證的工程成果。</p>
-        </header>
-        <div class="project-bento" data-render="featured-projects"><!-- JS 渲染 --></div>
-        <div class="btn-row reveal">
-          <a class="btn btn--ghost" href="projects.html">
-            查看所有專案 <i class="fa-solid fa-arrow-right"></i>
+        <div class="service-grid">
+          <a class="service-tile" href="services.html#web">
+            <svg class="line-icon" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M5 8H39V36H5ZM5 16H39M16 16V36" /><circle cx="16" cy="16" r="3.5" /></svg>
+            <h3>網站與工具開發</h3>
+            <p>從畫面、後端到資料庫，做出能直接使用的網站。</p>
+            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg>
+          </a>
+          <a class="service-tile" href="services.html#data">
+            <svg class="line-icon" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M5 5V38H40" /><path d="M12 29L20 20L28 25L37 11" /><circle cx="20" cy="20" r="3.5" /><circle cx="28" cy="25" r="3.5" /><circle cx="37" cy="11" r="3.5" /></svg>
+            <h3>資料分析與處理</h3>
+            <p>把手上的資料整理成看得懂的圖表或查詢頁。</p>
+            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg>
+          </a>
+          <a class="service-tile" href="services.html#ai">
+            <svg class="line-icon" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M5 14V5H14M30 5H39V14M39 30V39H30M14 39H5V30" /><path d="M13 27L22 32L31 27V17L22 12L13 17Z" /><circle cx="22" cy="22" r="3.5" /></svg>
+            <h3>AI 與影像辨識</h3>
+            <p>先用小規模原型確認做不做得到，並附評估結果。</p>
+            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg>
+          </a>
+          <a class="service-tile" href="services.html#math">
+            <svg class="line-icon" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M4 32H40M10 39V5" /><path d="M10 32C18 32 18 11 26 11S33 22 40 22" /><circle cx="26" cy="11" r="3.5" /></svg>
+            <h3>數學家教</h3>
+            <p>高中數學、微積分、線性代數和微分方程，從卡住的地方開始。</p>
+            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ===== Featured Research ===== -->
-    <section class="section section--alt research-showcase">
+    <!-- ===== 精選作品 ===== -->
+    <section class="section section--alt" id="works" aria-labelledby="works-title">
       <div class="container">
-        <div class="research-layout">
-          <div class="research-copy reveal">
-            <span class="section-eyebrow">Research & Thesis</span>
-            <h2>研究不只停在論文，也延伸成工程判斷</h2>
-            <p>我關注如何用數學與實驗設計定義問題，再用 AI / ML 與 Agent workflow 讓結果能被實際使用。</p>
-            <div class="btn-row">
-              <a class="btn btn--ghost" href="research.html">
-                深入了解 <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
+        <header class="section-bar">
+          <h2 id="works-title">精選作品</h2>
+          <a class="card__case-cta" href="projects.html">看全部作品<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+        </header>
+        <article id="project-metropulse" class="project-feature is-linked reveal">
+          <div class="card__thumb project-feature__thumb card__thumb--image"><img src="assets/images/previews/Shunlu.webp" alt="順路的畫面，左邊選出發站和時段，右邊的台北捷運路線圖標出西門、龍山寺、劍潭三個推薦站" width="1374" height="793" loading="lazy" decoding="async" /></div>
+          <div class="project-feature__body">
+          <p class="card__kind">網站開發、資料分析</p>
+          <h3 class="card__title">順路，台北捷運站點推薦</h3>
+          <p class="card__summary">選好出發站和時段，它會推薦適合你的三站，也告訴你為什麼。</p>
+          <div class="card__footer">
+            <a class="card__case-cta" href="https://metro-go.pages.dev" target="_blank" rel="noopener">打開順路<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
           </div>
-          <div class="research-cards" data-render="featured-research"><!-- JS 渲染 --></div>
+          </div>
+        </article>
+        <div class="work-grid work-grid--three">
+        <article id="project-yolo-system" class="card project-card project-card--small is-linked reveal">
+          <div class="card__thumb card__thumb--image"><img src="assets/images/previews/YoloSystem.webp" alt="YOLO System 的偵測結果，空拍港口影像上框出船艦、飛機和車輛，並標出類別與信心分數" width="888" height="500" loading="lazy" decoding="async" /></div>
+          <div class="card__body">
+          <p class="card__kind">網站開發、AI</p>
+          <h3 class="card__title">YOLO System</h3>
+          <p class="card__summary">上傳圖片就能偵測物件，也能直接問 AI 結果代表什麼。</p>
+          <div class="card__footer">
+            <a class="card__case-cta" href="case-studies/yolo-system.html">看案例研究<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+          </div>
+          </div>
+        </article>
+        <article id="project-harbor-detection" class="card project-card project-card--small is-linked reveal">
+          <div class="card__thumb card__thumb--image"><img src="assets/images/previews/Harbor.webp" alt="港口空拍影像，船艦、車輛與飛機都被綠色方框標註出來" width="1200" height="848" loading="lazy" decoding="async" style="object-position: center 55%" /></div>
+          <div class="card__body">
+          <p class="card__kind">研究、影像辨識</p>
+          <h3 class="card__title">港口與機場目標偵測</h3>
+          <p class="card__summary">碩士論文，在空拍影像裡找出船、車和飛機。</p>
+          <div class="card__footer">
+            <a class="card__case-cta" href="research.html#thesis-overview">看研究摘要<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+          </div>
+          </div>
+        </article>
+        <article id="project-careerhack" class="card project-card project-card--small is-linked reveal">
+          <div class="card__thumb card__thumb--image"><img src="assets/images/previews/CareerHack.webp" alt="2026 TSMC IT CareerHack 頒獎現場，四位隊員拿著 AI 舊程式碼智能重構組第一名的獎牌與獎品" width="1200" height="675" loading="lazy" decoding="async" /></div>
+          <div class="card__body">
+          <p class="card__kind">競賽、AI 輔助開發</p>
+          <h3 class="card__title">台積電 IT CareerHack 冠軍</h3>
+          <p class="card__summary">2026 年，團隊用 AI 協助重構舊程式並建立驗證流程。</p>
+          <div class="card__footer">
+            <a class="card__case-cta" href="resume.html#awards">看獲獎經歷<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+          </div>
+          </div>
+        </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="section">
-      <div class="container">
-        <div class="cta-panel reveal">
-          <div>
-            <span class="section-eyebrow">Let's Build</span>
-            <h2>想找能把 AI 想法做成系統的人嗎？</h2>
-            <p>
-              歡迎查看我的專案、下載履歷，或直接聯絡我討論 AI Agent、資料產品、電腦視覺與軟體工程相關職缺。
-            </p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="resume.html#contact">Contact Me</a>
-            <a class="btn btn--ghost" href="assets/files/resume.pdf?v=206e4f5523" download>Download Resume</a>
-            <a class="btn btn--text" href="projects.html">View Projects</a>
-          </div>
+    <!-- ===== 關於我 ===== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container split">
+        <div class="reveal">
+          <h2 id="about-title">關於我</h2>
+          <p class="lede">應用數學給我的不是公式，是一套把混亂問題講清楚的習慣：先問要衡量什麼，再問用什麼結構表達，最後才問怎麼算。</p>
+          <a class="card__case-cta" href="about.html">更多關於我<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
         </div>
+        <dl class="fact-list reveal">
+          <div><dt>陽明交通大學碩士班</dt><dd>數學建模與科學計算，就讀中</dd></div>
+          <div><dt>臺灣師範大學數學系</dt><dd>學士</dd></div>
+          <div><dt>優良教學助理獎</dt><dd>陽明交大微積分課程，114 學年度</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 與我聯絡 ===== -->
+    <section class="section section--ink" id="contact" aria-labelledby="contact-title">
+      <div class="container split">
+        <div>
+          <h2 id="contact-title">與我聯絡</h2>
+          <p class="lede">有想做的東西、合適的工作機會，或只是想聊聊作品，都可以寫信給我。</p>
+          <a class="mail-link" href="mailto:shaojun5861@gmail.com">shaojun5861@gmail.com</a>
+        </div>
+        <ul class="reach-list">
+          <li><a href="mailto:shaojun5861@gmail.com?subject=%E5%90%88%E4%BD%9C%E6%8E%A5%E6%A1%88"><strong>合作接案</strong><span>想解決的問題和希望完成的時間</span></a></li>
+          <li><a href="mailto:shaojun5861@gmail.com?subject=%E5%B7%A5%E4%BD%9C%E6%A9%9F%E6%9C%83"><strong>工作機會</strong><span>AI 與軟體開發相關職缺</span></a></li>
+          <li><a href="mailto:shaojun5861@gmail.com?subject=%E5%AE%B6%E6%95%99%E8%88%87%E4%BA%A4%E6%B5%81"><strong>家教與交流</strong><span>課業、研究或作品的問題</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -169,12 +212,19 @@
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div>© <span data-render="footer-year"></span> Sam Hung · AI Agent Engineer</div>
-      <ul class="footer__social" data-render="footer-social"></ul>
+      <div>© <span data-render="footer-year">2026</span> 洪紹鈞 Sam Hung</div>
+      <nav class="footer__links" aria-label="其他頁面">
+        <a href="research.html">研究</a>
+        <a href="resume.html">履歷</a>
+      </nav>
+      <ul class="footer__social">
+        <li><a href="https://github.com/samhung1205" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="0.96875em" height="1em" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" /></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/sam-hung05" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="0.875em" height="1em" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" /></svg></a></li>
+        <li><a href="mailto:shaojun5861@gmail.com" aria-label="寫信給我"><svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" /></svg></a></li>
+      </ul>
     </div>
   </footer>
 
-  <script src="js/data.js?v=750d57212a"></script>
-  <script src="js/main.js?v=750d57212a"></script>
+  <script src="js/main.js?v=69087289e5"></script>
 </body>
 </html>

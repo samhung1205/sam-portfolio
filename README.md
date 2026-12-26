@@ -5,19 +5,21 @@
 - 正式網站：[Sam Hung 個人網站](https://samhung1205.github.io/sam-portfolio/)
 - 延伸文件：[文件目錄](docs/README.md)
 - 技術細節：[架構與維護說明](docs/development/architecture.md)
-- 最新紀錄：[2026 年 10 月內容更新報告](docs/reports/2026-10-content-update.md)
+- 最新紀錄：[2026-12-26 網站改版報告](docs/reports/2026-12-26-redesign.md)
 
 ## 1. 網站有哪些內容？
 
-| 頁面 | 用途 |
-| --- | --- |
-| 首頁（Home） | 個人定位、精選作品與研究入口。 |
-| 關於我（About） | 背景、能力與工作方式。 |
-| 專案（Projects） | 作品用途、技術、實作重點與展示連結。 |
-| 研究（Research） | 論文摘要、結果、限制與全文 PDF。 |
-| 文章（Articles） | 從 Notion 發布的技術文章與筆記。 |
-| 履歷（Resume） | 學經歷、獎項、聯絡資訊與 PDF 下載。 |
-| YOLO 工程案例 | YOLO System 的架構、重構與工程取捨。 |
+| 頁面 | 用途 | 從哪裡進入 |
+| --- | --- | --- |
+| 首頁 | 自我介紹、服務項目、精選作品、聯絡方式。 | 主選單的品牌名稱 |
+| 服務 | 四項服務的內容、適合的情況與相關作品。 | 主選單 |
+| 作品 | 網站與工具、研究、競賽、自己在用的工具。 | 主選單 |
+| 關於 | 做事方法與學經歷重點。 | 主選單 |
+| 聯絡 | 首頁最下方的聯絡區。 | 主選單 |
+| 研究 | 論文摘要、結果、限制與全文 PDF。 | 作品頁的「研究」分頁、頁尾 |
+| 履歷 | 學經歷、獎項、技能與 PDF 下載。 | 首頁按鈕、關於頁、頁尾 |
+| 文章 | 從 Notion 發布的筆記，目前沒有公開文章。 | 有文章後再加到頁尾 |
+| YOLO System 案例 | 架構、重構與工程取捨。 | 作品卡片 |
 
 ## 2. 如何在自己的電腦預覽？
 
@@ -43,30 +45,44 @@ python3 -m http.server 8000
 
 | 想更新的內容 | 編輯位置 | 補充說明 |
 | --- | --- | --- |
-| 個人資料、專案、技能、研究卡片、學經歷、獎項 | [js/data.js](js/data.js) | 大部分常更新的資料集中在這裡。 |
-| 各頁介紹、研究摘要、固定文字 | [_src/pages/](./_src/pages/) | 例如 `about.html`、`research.html`、`resume.html`；首頁也有固定文字及資料載入前的內容。 |
+| 服務、作品、技能、研究卡片、學經歷、獎項 | [js/data.js](js/data.js) | 常更新的資料集中在這裡，改完要重新建置才會出現。 |
+| 各頁介紹、研究摘要、固定文字 | [_src/pages/](./_src/pages/) | 例如 `index.html`、`services.html`、`about.html`、`research.html`、`resume.html`。 |
 | YOLO 工程案例 | [_src/pages/case-studies/yolo-system.html](_src/pages/case-studies/yolo-system.html) | 修改來源後由建置指令產生公開頁面。 |
 | 最新履歷 PDF | [assets/files/resume.pdf](assets/files/resume.pdf) | 使用相同檔名替換，並同步更新網頁資料。 |
 | 論文全文 | [assets/files/Thesis.pdf](assets/files/Thesis.pdf) | 替換後核對研究摘要、數據與檔案大小說明。 |
-| 專案圖片 | [assets/images/](assets/images/) | 原圖放這裡；列表預覽圖放 `assets/images/previews/`。 |
-| 導覽列與聯絡入口 | [_src/config/nav.json](_src/config/nav.json) | 全站共用設定。 |
+| 作品圖片 | [assets/images/](assets/images/) | 原圖放這裡；卡片預覽圖放 `previews/`，點開看的大圖放 `full/`，兩者都用 WebP。 |
+| 主選單與頁尾連結 | [_src/config/nav.json](_src/config/nav.json) | `items` 是主選單，`footer` 是頁尾連結。 |
+| 首頁照片 | `assets/images/portrait.webp`、`portrait-440.webp` | 比例 4:5，寬度 1080 與 440；外框形狀寫在 `_src/pages/index.html`。關於頁不放照片，改放「專業概覽」表格。 |
+| 分享連結時的預覽圖 | `assets/images/share.jpg` | 1200×630，換照片或介紹句時要重新製作。 |
 | 正式網址、網站名稱、語系 | [_src/config/site.json](_src/config/site.json) | 更換網址時還要核對 SEO 設定，詳見架構文件。 |
 | 字型、色彩、間距、版面 | [css/style.css](css/style.css) | 先參考 [設計規範](design-system/MASTER.md)。 |
 | 文章內容 | Notion 的 Site Articles 資料庫 | 網站文章 HTML 由同步程式產生。 |
 
 根目錄的 `index.html`、`about.html` 等，以及 `case-studies/`、`articles/` 裡的 HTML 是產出檔。一般內容請編輯來源；文章請在 Notion 修改，以免下一次建置或同步覆蓋手動修改。
 
-### 新增或更新專案
+### 新增或更新作品
 
-在 `js/data.js` 參考現有專案物件填寫名稱、簡介、技術、角色、重點與連結。已有截圖的三個作品保留 PNG 原圖，列表使用 WebP 預覽；圖片資料包含路徑、替代文字（alt）與尺寸。
+在 `js/data.js` 的 `projects` 參考現有項目填寫，再執行建置。常用欄位：
 
-個人使用、暫不公開的作品可以參考 LifeOps 或 ScamShield，設定 `access: "personal"`，填寫名稱與文字介紹。目前這類卡片顯示「個人使用」，不顯示圖片占位、GitHub 或使用網址。請勿把私人網址或資料填入 `js/data.js`，這支檔案會提供給網站訪客。
+| 欄位 | 用途 |
+| --- | --- |
+| `section` | 作品頁的分類：`web`、`research`、`contest`、`personal`。 |
+| `home` | 首頁精選的順序，`1` 是大張橫幅；不填就不會出現在首頁。 |
+| `brief`／`summary`／`role` | 首頁的一句話、作品頁的說明、你負責的部分。留空就不顯示。 |
+| `image` | 預覽圖、大圖、替代文字與尺寸。 |
+| `links` | 第一個是主要連結，其他是次要連結。 |
+
+LifeOps 與 ScamShield 使用 `section: "personal"`，只顯示名稱與文字。請勿把私人網址或資料填入 `js/data.js`，這支檔案會隨網站公開。
+
+### 文章公開後加入口
+
+第一篇文章同步成功後，在 `_src/config/nav.json` 的 `footer` 加上 `{ "label": "文章", "href": "articles.html" }`，再重新建置並重產文章外框。
 
 ### 更新履歷
 
 1. 用最新版替換 `assets/files/resume.pdf`。
 2. 核對 `js/data.js` 的教育、經歷與獎項，以及 `_src/pages/` 相關固定文字。
-3. 重新建置，開啟 Resume 頁並確認下載到的是新 PDF。
+3. 重新建置，開啟履歷頁並確認下載到的是新 PDF。
 
 履歷下載連結會依檔案內容自動更新版本，不必手動修改 `?v=`。
 
@@ -159,7 +175,7 @@ npm run verify:fixture
 | Notion 文章沒出現在網站 | `Status` 是否為 `Published`？同步、驗證與部署是否成功？ |
 | 本機同步發生 401／403／404 | 檢查 token、資料庫 ID 與 Notion integration 的資料庫連線權限；不要把 token 貼進公開紀錄。 |
 | 履歷 PDF 與網頁內容不同 | PDF 與網頁資料需分別更新，網站不會自動解析 PDF 填回履歷。 |
-| 不確定下一步要改善什麼 | 查看 [更新報告的待辦](docs/reports/2026-10-content-update.md#後續待辦)。 |
+| 不確定下一步要改善什麼 | 查看 [改版報告的待辦](docs/reports/2026-12-26-redesign.md#待補資料)。 |
 
 README 維護目前可用的操作方式；技術決策、歷程與核對證據放在 [docs/](docs/README.md)。
 

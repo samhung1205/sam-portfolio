@@ -2,5 +2,7 @@
   "name": "Sam Hung",
   "url": "https://samhung1205.github.io/sam-portfolio",
   "locale": "zh_TW",
-  "twitterCard": "summary"
+  "twitterCard": "summary_large_image",
+  "shareImage": "assets/images/share.jpg",
+  "shareImageAlt": "你好，我是洪紹鈞。我把複雜的資料和 AI，做成看得懂、查得到依據的工具。"
 }

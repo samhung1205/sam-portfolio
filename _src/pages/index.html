@@ -1,117 +1,97 @@
 <!--meta
 {
-  "title": "Sam Hung",
-  "description": "Sam Hung 是應用數學背景的 AI Agent 與軟體工程師，展示 AI Agent、電腦視覺、推薦系統與資料分析專案。",
-  "showBrand": false
+  "title": "洪紹鈞 Sam Hung",
+  "description": "我是洪紹鈞，把複雜的資料和 AI，做成看得懂、查得到依據的工具。這裡有我的作品、服務項目和聯絡方式。"
 }
 -->
-    <!-- ===== Hero Section ===== -->
+    <!-- ===== 開場 ===== -->
     <section class="hero hero--home">
       <div class="container hero__grid">
-        <div class="hero__content fade-in">
-          <div class="hero__eyebrow">AI Agent Engineer · Applied Mathematics</div>
-          <h1 class="hero__title">
-            <span class="hero__title-line">用數學思維建構軟體，</span><br /><span class="hero__title-line">用工程實作落地 AI</span>
-          </h1>
-          <p class="hero__subtitle">
-            將研究、資料與模型轉化為可驗證、可部署的軟體系統。
-          </p>
-
-          <div class="proof-grid" data-render="hero-proof">
-            <span class="proof-pill"><i class="fa-solid fa-location-dot"></i> Taiwan</span>
-            <span class="proof-pill"><i class="fa-solid fa-graduation-cap"></i> M.S. Candidate</span>
-            <span class="proof-pill"><span class="live-dot"></span>Open to opportunities</span>
-          </div>
-
+        <div class="hero__content">
+          <h1 class="hero__title">你好，<span class="nowrap">我是洪紹鈞</span></h1>
+          <p class="hero__subtitle">我把複雜的資料和 AI，做成看得懂、<span class="nowrap">查得到依據的工具。</span></p>
+          <p class="hero__note">應用數學背景，目前就讀陽明交大碩士班</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="projects.html">
-              <i class="fa-solid fa-folder-open"></i> View Projects
-            </a>
-            <a class="btn btn--ghost" href="resume.html#contact">
-              <i class="fa-solid fa-paper-plane"></i> Contact Me
-            </a>
-            <a class="btn btn--text" href="{{resumeUrl}}" download>
-              <i class="fa-solid fa-file-arrow-down"></i> Download Resume
-            </a>
+            <a class="btn btn--primary" href="#contact">與我聯絡</a>
+            <a class="btn btn--ghost" href="resume.html">我的履歷</a>
           </div>
         </div>
 
-        <aside class="hero__visual fade-in" aria-label="Sam Hung profile highlights">
-          <div class="portrait-card">
-            <img class="hero__photo" src="assets/images/me.jpeg" alt="Sam Hung portrait" />
-            <div class="portrait-card__badge">
-              <span class="live-dot"></span>
-              Available for AI / SWE roles
-            </div>
-          </div>
-        </aside>
+        <!-- 人像：斜切角與線條取自 logo 的 30 度角；銅色線條全站只在這裡出現一次。 -->
+        <div class="hero__visual">
+          <figure class="portrait">
+            <svg class="portrait__art" viewBox="0 0 520 640" fill="none" aria-hidden="true">
+              <defs>
+                <clipPath id="portrait-clip" clipPathUnits="objectBoundingBox"><path d="M0 0.03333Q0 0 0.04186 0L0.6093 0Q0.65116 0 0.68742 0.01667L0.96375 0.14371Q1 0.16038 1 0.19371L1 0.96667Q1 1 0.95814 1L0.3907 1Q0.34884 1 0.31258 0.98333L0.03625 0.85629Q0 0.83962 0 0.80629Z" /></clipPath>
+                <filter id="portrait-shadow" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow class="portrait__flood" dx="0" dy="18" stdDeviation="20" /></filter>
+              </defs>
+              <path class="portrait__line" d="M-2600 646H-58L102 553.6" />
+              <path class="portrait__plate" d="M46 68Q46 42 72 42L300 42Q326 42 348.5 55L453.5 115.6Q476 128.6 476 154.6L476 556Q476 582 450 582L222 582Q196 582 173.5 569L68.5 508.4Q46 495.4 46 469.4Z" />
+              <path class="portrait__line" d="M334 20L500 115.8V322" />
+              <circle class="portrait__node" cx="334" cy="20" r="12" />
+              <circle class="portrait__node" cx="500" cy="322" r="12" />
+              <path class="portrait__frame" filter="url(#portrait-shadow)" d="M3 89Q3 63 29 63L271 63Q297 63 319.5 76L428.5 138.9Q451 151.9 451 177.9L451 595Q451 621 425 621L183 621Q157 621 134.5 608L25.5 545.1Q3 532.1 3 506.1Z" />
+            </svg>
+            <img class="portrait__photo" src="assets/images/portrait.webp" srcset="assets/images/portrait-440.webp 440w, assets/images/portrait.webp 1080w" sizes="(max-width: 1099px) 70vw, 500px" width="1080" height="1350" alt="洪紹鈞穿棕色外套，面向鏡頭微笑" fetchpriority="high" />
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Skills Snapshot ===== -->
-    <section class="section section--alt section--compact">
+    <!-- ===== 服務項目 ===== -->
+    <section class="section section--ink section--compact" id="services" aria-labelledby="services-title">
       <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Positioning</span>
-          <h2>數學訓練轉成可落地 AI 與軟體系統</h2>
-          <p>從問題建模、資料分析、模型實驗到前端展示，讓研究想法與工程實作能被看見、被驗證、被使用。</p>
+        <header class="section-bar">
+          <h2 id="services-title">服務項目</h2>
         </header>
-        <div class="bento-grid" data-render="core-grid"><!-- JS 渲染 --></div>
+        <div class="service-grid">
+{{data:home-services}}
+        </div>
       </div>
     </section>
 
-    <!-- ===== Featured Projects ===== -->
-    <section class="section">
+    <!-- ===== 精選作品 ===== -->
+    <section class="section section--alt" id="works" aria-labelledby="works-title">
       <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Featured Projects</span>
-          <h2>精選專案：從資料、模型到可用系統</h2>
-          <p>從 AI 偵測平台到船舶資料工程工作台——每個精選專案都拆解成可實作、可驗證的工程成果。</p>
+        <header class="section-bar">
+          <h2 id="works-title">精選作品</h2>
+          <a class="card__case-cta" href="projects.html">看全部作品<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
         </header>
-        <div class="project-bento" data-render="featured-projects"><!-- JS 渲染 --></div>
-        <div class="btn-row reveal">
-          <a class="btn btn--ghost" href="projects.html">
-            查看所有專案 <i class="fa-solid fa-arrow-right"></i>
-          </a>
+{{data:home-lead}}
+        <div class="work-grid work-grid--three">
+{{data:home-works}}
         </div>
       </div>
     </section>
 
-    <!-- ===== Featured Research ===== -->
-    <section class="section section--alt research-showcase">
-      <div class="container">
-        <div class="research-layout">
-          <div class="research-copy reveal">
-            <span class="section-eyebrow">Research & Thesis</span>
-            <h2>研究不只停在論文，也延伸成工程判斷</h2>
-            <p>我關注如何用數學與實驗設計定義問題，再用 AI / ML 與 Agent workflow 讓結果能被實際使用。</p>
-            <div class="btn-row">
-              <a class="btn btn--ghost" href="research.html">
-                深入了解 <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-          <div class="research-cards" data-render="featured-research"><!-- JS 渲染 --></div>
+    <!-- ===== 關於我 ===== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container split">
+        <div class="reveal">
+          <h2 id="about-title">關於我</h2>
+          <p class="lede">應用數學給我的不是公式，是一套把混亂問題講清楚的習慣：先問要衡量什麼，再問用什麼結構表達，最後才問怎麼算。</p>
+          <a class="card__case-cta" href="about.html">更多關於我<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
         </div>
+        <dl class="fact-list reveal">
+          <div><dt>陽明交通大學碩士班</dt><dd>數學建模與科學計算，就讀中</dd></div>
+          <div><dt>臺灣師範大學數學系</dt><dd>學士</dd></div>
+          <div><dt>優良教學助理獎</dt><dd>陽明交大微積分課程，114 學年度</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="section">
-      <div class="container">
-        <div class="cta-panel reveal">
-          <div>
-            <span class="section-eyebrow">Let's Build</span>
-            <h2>想找能把 AI 想法做成系統的人嗎？</h2>
-            <p>
-              歡迎查看我的專案、下載履歷，或直接聯絡我討論 AI Agent、資料產品、電腦視覺與軟體工程相關職缺。
-            </p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="resume.html#contact">Contact Me</a>
-            <a class="btn btn--ghost" href="{{resumeUrl}}" download>Download Resume</a>
-            <a class="btn btn--text" href="projects.html">View Projects</a>
-          </div>
+    <!-- ===== 與我聯絡 ===== -->
+    <section class="section section--ink" id="contact" aria-labelledby="contact-title">
+      <div class="container split">
+        <div>
+          <h2 id="contact-title">與我聯絡</h2>
+          <p class="lede">有想做的東西、合適的工作機會，或只是想聊聊作品，都可以寫信給我。</p>
+          <a class="mail-link" href="mailto:shaojun5861@gmail.com">shaojun5861@gmail.com</a>
         </div>
+        <ul class="reach-list">
+          <li><a href="mailto:shaojun5861@gmail.com?subject=%E5%90%88%E4%BD%9C%E6%8E%A5%E6%A1%88"><strong>合作接案</strong><span>想解決的問題和希望完成的時間</span></a></li>
+          <li><a href="mailto:shaojun5861@gmail.com?subject=%E5%B7%A5%E4%BD%9C%E6%A9%9F%E6%9C%83"><strong>工作機會</strong><span>AI 與軟體開發相關職缺</span></a></li>
+          <li><a href="mailto:shaojun5861@gmail.com?subject=%E5%AE%B6%E6%95%99%E8%88%87%E4%BA%A4%E6%B5%81"><strong>家教與交流</strong><span>課業、研究或作品的問題</span></a></li>
+        </ul>
       </div>
     </section>

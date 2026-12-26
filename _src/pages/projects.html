@@ -1,43 +1,72 @@
 <!--meta
 {
-  "title": "Projects · Sam Hung",
-  "description": "個人專案：YOLO System、SDDE、LifeOps 私人 AI 工作助理、ScamShield 防詐風險分析與 MetroPulse 捷運推薦系統。"
+  "title": "作品 · Sam Hung",
+  "description": "洪紹鈞做過的網站、研究和工具：順路捷運站點推薦、YOLO System、港口與機場目標偵測、SDDE 標註工作台與台積電 IT CareerHack 冠軍。"
 }
 -->
-    <!-- ===== Page Header ===== -->
-    <section class="section page-hero page-hero--projects">
-      <div class="container reveal">
-        <span class="section-eyebrow">Projects</span>
-        <h1>專案作品</h1>
-        <p class="page-intro">
-          作品集聚焦在 <strong>AI 系統工程</strong>、<strong>電腦視覺資料工程</strong> 與 <strong>可解釋的推薦演算法</strong>。<br />
-          最上方兩個專案與我的碩士論文研究直接相關。
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== Projects Grid ===== -->
-    <section class="section section--alt">
+    <!-- ===== 頁首 ===== -->
+    <section class="section page-hero page-hero--works">
       <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Selected Work</span>
-          <h2>專案列表</h2>
-          <p>研究工具、AI 工作流程與資料產品的工程實作。公開專案提供原始碼或 Demo；個人使用的作品則以功能與技術介紹呈現。</p>
-        </header>
-        <div class="project-list" data-render="projects-grid"><!-- JS 渲染 --></div>
+        <h1>作品</h1>
+        <p class="page-intro">我做過的網站、研究和工具。這裡先說它能做什麼，細節放在各自的頁面。</p>
+        <p class="page-scope">這一頁講的是「做了什麼、能怎麼用」；研究問題和驗證方法在<a href="research.html">研究頁</a>。</p>
+        <nav class="page-tabs" aria-label="作品分類">
+          <a href="projects.html" aria-current="page">全部作品</a>
+          <a href="research.html">研究</a>
+        </nav>
       </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="section">
-      <div class="container reveal text-center">
-        <h2>想看更深入的內容？</h2>
-        <p class="content-narrow content-narrow--center">
-          歡迎到 GitHub 看原始碼，或透過 Contact 直接和我聊聊任何專案細節。
-        </p>
-        <div class="btn-row btn-row--center">
-          <a class="btn btn--primary" href="research.html">研究展示</a>
-          <a class="btn btn--ghost"   href="mailto:shaojun5861@gmail.com">聯絡我</a>
+    <!-- ===== 作品列表 ===== -->
+    <div class="section section--alt">
+      <div class="container">
+        <section class="work-section" aria-labelledby="web-title">
+          <header class="section-bar">
+            <h2 id="web-title">網站與工具</h2>
+          </header>
+          <div class="project-tier1">
+{{data:works-web}}
+          </div>
+        </section>
+        <section class="work-section" aria-labelledby="research-title">
+          <header class="section-bar">
+            <h2 id="research-title">研究</h2>
+            <a class="card__case-cta" href="research.html">看研究頁<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+          </header>
+          <div class="work-grid work-grid--two">
+{{data:works-research}}
+          </div>
+        </section>
+        <section class="work-section" aria-labelledby="contest-title">
+          <header class="section-bar">
+            <h2 id="contest-title">競賽</h2>
+          </header>
+          <div class="project-tier1">
+{{data:works-contest}}
+          </div>
+        </section>
+        <section class="work-section" aria-labelledby="personal-title">
+          <header class="section-bar">
+            <h2 id="personal-title">自己在用的工具</h2>
+            <p>只有我自己在用，不公開網址和原始碼</p>
+          </header>
+          <div class="work-grid work-grid--two">
+{{data:works-personal}}
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== 聯絡 ===== -->
+    <section class="section section--ink section--compact">
+      <div class="container cta-band">
+        <div>
+          <h2>想做類似的東西？</h2>
+          <p>先看服務頁有哪些項目，或直接寫信告訴我你想解決的問題。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">寫信給我</a>
+          <a class="btn btn--ghost" href="services.html">看服務項目</a>
         </div>
       </div>
     </section>

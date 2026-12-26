@@ -1,12 +1,18 @@
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div>© <span data-render="footer-year"></span> Sam Hung · AI Agent Engineer</div>
-      <ul class="footer__social" data-render="footer-social"></ul>
+      <div>© <span data-render="footer-year">2026</span> 洪紹鈞 Sam Hung</div>
+      <nav class="footer__links" aria-label="其他頁面">
+{{footerLinks}}
+      </nav>
+      <ul class="footer__social">
+        <li><a href="https://github.com/samhung1205" aria-label="GitHub" target="_blank" rel="noopener">{{icon:github}}</a></li>
+        <li><a href="https://www.linkedin.com/in/sam-hung05" aria-label="LinkedIn" target="_blank" rel="noopener">{{icon:linkedin}}</a></li>
+        <li><a href="mailto:shaojun5861@gmail.com" aria-label="寫信給我">{{icon:envelope}}</a></li>
+      </ul>
     </div>
   </footer>
 
-  <script src="{{pathPrefix}}js/data.js?v={{buildVersion}}"></script>
   <script src="{{pathPrefix}}js/main.js?v={{buildVersion}}"></script>
 </body>
 </html>

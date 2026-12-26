@@ -31,7 +31,7 @@ function readArticle(slug) {
   const html = readFileSync(join(ROOT, rel), "utf8");
 
   const title = html.match(/<h1 class="article-title">([\s\S]*?)<\/h1>/);
-  const date = html.match(/<i class="fa-regular fa-calendar"[^>]*><\/i>\s*([^<]*?)\s*<\/span>/);
+  const date = html.match(/<div class="article-meta">\s*<span>(?:<i[^>]*><\/i>|<svg[\s\S]*?<\/svg>)\s*([^<]*?)\s*<\/span>/);
   const body = html.match(/<article class="article-body">\n([\s\S]*?)\n {8}<\/article>/);
   if (!title || !date || !body) {
     throw new Error(`${rel}：抽不出 title/date/body，格式與預期不同，需人工確認`);

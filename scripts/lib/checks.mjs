@@ -57,6 +57,7 @@ export function checkStructuralHtml(rootDir, htmlRelPaths, options = {}) {
       ["property", "og:title", titleMatch?.[1]],
       ["property", "og:description", descriptionMatch?.[1]],
       ["property", "og:url", expectedCanonical],
+      ["property", "og:image", `${SITE_CONFIG.url}/${SITE_CONFIG.shareImage}`],
       ["name", "twitter:card", SITE_CONFIG.twitterCard],
       ["name", "twitter:title", titleMatch?.[1]],
       ["name", "twitter:description", descriptionMatch?.[1]],
@@ -151,7 +152,7 @@ export function checkSeoFiles(rootDir) {
   const sitemap = readFileSync(sitemapPath, "utf8");
   const required = [
     `${SITE_CONFIG.url}/`,
-    ...["about.html", "projects.html", "research.html", "articles.html", "resume.html", "case-studies/yolo-system.html"]
+    ...["services.html", "about.html", "projects.html", "research.html", "articles.html", "resume.html", "case-studies/yolo-system.html"]
       .map((rel) => `${SITE_CONFIG.url}/${rel}`),
   ];
   for (const url of required) {

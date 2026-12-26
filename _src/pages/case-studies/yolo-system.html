@@ -6,11 +6,10 @@
 -->
     <!-- ===== Case Study Header ===== -->
     <section class="section cs-header">
-      <div class="container reveal">
+      <div class="container">
         <a class="cs-back" href="../projects.html">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 回專案列表
+          {{icon:arrow-left}} 回作品頁
         </a>
-        <span class="section-eyebrow">Engineering Case Study</span>
         <h1>YOLO System</h1>
         <p class="page-intro cs-lede">
           一支 UI、業務邏輯與 SQL 全部寫在同一層的 PySide6 桌面程式，
@@ -35,7 +34,7 @@
 
         <div class="btn-row">
           <a class="btn btn--primary" href="https://github.com/samhung1205/Yolo-System" target="_blank" rel="noopener">
-            <i class="fa-brands fa-github" aria-hidden="true"></i> 原始碼
+            {{icon:github}} 原始碼
           </a>
         </div>
       </div>
@@ -45,7 +44,6 @@
     <section class="section section--alt">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">The Problem</span>
           <h2>問題不是「偵測不準」，是「只剩一種改法」</h2>
           <p>
             這個系統原本能用：登入、使用者管理、YOLO 影像偵測、AI 對話都跑得起來。
@@ -68,7 +66,6 @@
     <section class="section">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">Constraints</span>
           <h2>重構的邊界條件</h2>
           <ul class="cs-list">
             <li><b>桌面版必須全程可用。</b>它是既有的、有人在用的程式，不能為了重構先讓它壞掉幾個月。</li>
@@ -84,7 +81,6 @@
     <section class="section section--alt">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">Architecture</span>
           <h2>架構演進</h2>
           <p>
             真正的改變只有一句話：<b>把「誰可以直接碰資料庫、模型與外部 API」從 UI 手上拿走。</b>
@@ -149,7 +145,6 @@
     <section class="section">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">Engineering Decisions</span>
           <h2>五個關鍵決策</h2>
         </div>
 
@@ -210,7 +205,7 @@
             </dl>
           </article>
 
-          <article class="decision reveal">
+          <article class="decision reveal" id="agent-eval">
             <h3>Agent 層唯讀、可降級，而且有一套 eval 盯著它別亂講</h3>
             <dl>
               <dt>問題</dt>
@@ -234,7 +229,6 @@
     <section class="section section--alt">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">System Today</span>
           <h2>重構後的系統做得到什麼</h2>
           <p>兩種客戶端共用同一組 API，因此以下能力在桌面與 Web 上是同一份實作。</p>
         </div>
@@ -278,7 +272,6 @@
     <section class="section">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">Trade-offs</span>
           <h2>還沒做完的部分</h2>
           <p>以下都是已知並且刻意延後的，不是被忽略的。</p>
           <ul class="cs-list">
@@ -297,7 +290,6 @@
     <section class="section section--alt">
       <div class="container">
         <div class="cs-prose reveal">
-          <span class="section-eyebrow">What I Learned</span>
           <h2>做完之後的三個體會</h2>
           <ul class="cs-list">
             <li>
@@ -326,7 +318,7 @@
         </p>
         <div class="btn-row btn-row--center">
           <a class="btn btn--primary" href="https://github.com/samhung1205/Yolo-System" target="_blank" rel="noopener">
-            <i class="fa-brands fa-github" aria-hidden="true"></i> 查看原始碼
+            {{icon:github}} 查看原始碼
           </a>
           <a class="btn btn--ghost" href="mailto:shaojun5861@gmail.com">聯絡我</a>
         </div>

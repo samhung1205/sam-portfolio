@@ -17,11 +17,13 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from "n
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadNavConfig, renderPage, parsePageSource, SRC } from "./lib/layout.mjs";
+import { createDataRenderer, loadSiteData } from "./lib/render-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
 
 const nav = loadNavConfig();
+const renderData = createDataRenderer(loadSiteData());
 const pagesDir = join(SRC, "pages");
 
 /* 子目錄頁面（例：_src/pages/case-studies/yolo-system.html →
@@ -46,7 +48,10 @@ for (const file of sources) {
   const { meta, content } = parsePageSource(readFileSync(join(pagesDir, file), "utf8"));
   const depth = file.split("/").length - 1;
   const canonicalPath = file === "index.html" ? "" : file;
-  const html = renderPage({ ...meta, canonicalPath, pathPrefix: "../".repeat(depth), content }, nav);
+  const html = renderPage(
+    { ...meta, canonicalPath, pathPrefix: "../".repeat(depth), content: renderData(content) },
+    nav
+  );
   const target = join(ROOT, file);
 
   let previous = null;

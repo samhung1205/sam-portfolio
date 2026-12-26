@@ -1,14 +1,14 @@
+  <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="nav">
     <div class="container nav__inner">
       <a class="nav__brand" href="{{pathPrefix}}{{brandHref}}" aria-label="{{brandAriaLabel}}">
-        <img class="nav__logo" src="{{pathPrefix}}{{brandLogo}}" alt="{{brandLogoAlt}}" />{{brandHtml}}
+        <img class="nav__logo" src="{{pathPrefix}}{{brandLogo}}" alt="" width="116" height="156" />
+        <span class="nav__brand-text">{{brandName}}</span>
       </a>
-      <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-controls="{{menuId}}" aria-expanded="false"><span></span></button>
-      <nav aria-label="Primary navigation">
+      <nav aria-label="主選單">
         <ul class="nav__menu" id="{{menuId}}">
 {{navItems}}
         </ul>
-        <a class="nav__cta" href="{{contactHref}}"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>{{contactLabel}}</span></a>
       </nav>
     </div>
   </header>

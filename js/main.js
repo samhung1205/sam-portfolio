@@ -1,520 +1,90 @@
 /* =========================================================
-   main.js - 共用互動與內容渲染
+   main.js - 共用互動
    ---------------------------------------------------------
-   負責：
-     1. 導覽列（active link、行動版開關）
-     2. 動態年份、社群連結
-     3. Scroll Reveal 動畫
-     4. Skill bar 動畫
-     5. 各頁渲染函式 (render*)：依該頁元素存在與否，自動執行
-     6. Contact 表單前端驗證（不串後端）
-   ---------------------------------------------------------
-   說明：
-   - 所有「資料」皆從 window.siteData (data.js) 取得，
-     確保資料與畫面分離；未來遷 Next.js 時，可改為從 props / fetch 取得。
-   - 採用「特性偵測」風格：每個渲染器先檢查目標 DOM 是否存在，
-     再決定是否執行 → 因此單一 main.js 可服務所有頁面。
-   ========================================================= */
+   1. 導覽列：標記目前頁
+   2. 頁尾年份
+   3. Scroll Reveal 動畫
 
+   卡片、時間軸等內容自 2026-12 起由建置流程直接寫進 HTML
+   （scripts/lib/render-data.mjs），這裡只做加分的互動：
+   沒有 JavaScript 時，內容、選單與連結都照常可用。
+   ========================================================= */
 
 (function () {
   "use strict";
 
-  const data = window.siteData || {};
-
-  /* ---------- 工具函式 ---------- */
-  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const renderTarget = (name, ctx = document) => $(`[data-render="${name}"]`, ctx);
-  const renderTargets = (name, ctx = document) => $$(`[data-render="${name}"]`, ctx);
-
-  // 簡易模板，避免 XSS：對任意字串做轉義
-  const escape = (str = "") =>
-    String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-
-  const statusMap = {
-    "completed":   { cls: "status--completed", text: "Completed"   },
-    "in-progress": { cls: "status--progress",  text: "In Progress" },
-    "planned":     { cls: "status--planned",   text: "Coming Soon" }
-  };
-
 
   /* =====================================================
-     1. 導覽列：active link + 行動版開關
+     1. 導覽列：目前頁
      ===================================================== */
+  // 不在主選單的頁面，標示它所屬的那一項。
+  const PARENT_PAGE = {
+    "research.html": "projects.html",
+    "yolo-system.html": "projects.html",
+    "resume.html": "about.html",
+    "articles.html": "about.html"
+  };
+
   function initNav() {
-    // 標記目前頁
     const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const parent = PARENT_PAGE[path] || (/\/articles\//.test(location.pathname) ? "about.html" : "");
     $$(".nav__link").forEach(a => {
-      const href = (a.getAttribute("href") || "").toLowerCase();
-      if (href === path || (path === "" && href === "index.html")) {
+      const href = (a.getAttribute("href") || "").toLowerCase().replace("../", "");
+      if (href === path) {
+        a.classList.add("is-active");
+        a.setAttribute("aria-current", "page");
+      } else if (href === parent) {
         a.classList.add("is-active");
       }
     });
-
-    // 行動版選單開關
-    const toggle = $(".nav__toggle");
-    const menu   = $(".nav__menu");
-    if (toggle && menu) {
-      const setMenu = (open) => {
-        menu.classList.toggle("is-open", open);
-        toggle.setAttribute("aria-expanded", String(open));
-      };
-
-      toggle.addEventListener("click", () => {
-        setMenu(!menu.classList.contains("is-open"));
-      });
-
-      $$(".nav__link", menu).forEach(a =>
-        a.addEventListener("click", () => setMenu(false))
-      );
-
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape" && menu.classList.contains("is-open")) {
-          setMenu(false);
-          toggle.focus();
-        }
-      });
-    }
   }
-
 
   /* =====================================================
-     2. Footer：動態年份 / 社群連結
+     2. 頁尾年份
      ===================================================== */
   function initFooter() {
-    const y = renderTarget("footer-year");
+    const y = $('[data-render="footer-year"]');
     if (y) y.textContent = new Date().getFullYear();
-
-    const social = renderTarget("footer-social");
-    if (social && data.profile) {
-      const { github, linkedin } = data.profile.links;
-      const emailHref = `mailto:${data.profile.email}?subject=${encodeURIComponent("Portfolio inquiry")}`;
-      social.innerHTML = `
-        <li><a href="${escape(github)}"   aria-label="GitHub"   target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a></li>
-        <li><a href="${escape(linkedin)}" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a></li>
-        <li><a href="${escape(emailHref)}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
-      `;
-    }
   }
-
 
   /* =====================================================
      3. Scroll Reveal：IntersectionObserver
+     ---------------------------------------------------------
+     內容預設就看得見。只有載入當下還在畫面下方的元素會先收起來
+     （is-armed），捲到時淡入；播完移除 class，把 transition 還給
+     卡片自己的 hover。腳本沒跑或使用者要求減少動態時，什麼都不藏。
      ===================================================== */
   function initReveal() {
-    const items = $$(".reveal");
-    if (!items.length || !("IntersectionObserver" in window)) {
-      items.forEach(el => el.classList.add("is-visible"));
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-visible");
-          io.unobserve(e.target);
-        }
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        io.unobserve(el);
+        el.classList.add("is-visible");
+        setTimeout(() => el.classList.remove("is-armed", "is-visible"), 750);
       });
     }, { threshold: 0.12 });
-    items.forEach(el => io.observe(el));
+
+    const items = $$(".reveal").filter(el => el.getBoundingClientRect().top >= window.innerHeight);
+    items.forEach(el => {
+      el.classList.add("is-armed");
+      io.observe(el);
+    });
+
+    // 列印時一次顯示全部，避免印出空白區塊。
+    window.addEventListener("beforeprint", () =>
+      items.forEach(el => el.classList.remove("is-armed"))
+    );
   }
 
-
-  /* =====================================================
-     5-1. Home：渲染核心定位、Featured Projects、Featured Research
-     ===================================================== */
-  function renderHome() {
-    // Hero 副標語現在是 design-system/MASTER.md §8 鎖定的靜態文案，
-    // 直接寫在 _src/pages/index.html，不再從 data.profile.shortBio 渲染。
-    const heroProof = renderTarget("hero-proof");
-    if (heroProof && data.profile && data.profile.proof) {
-      heroProof.innerHTML = data.profile.proof.map(item => `
-        <span class="proof-pill">
-          ${item.live ? `<span class="live-dot"></span>` : `<i class="fa-solid ${escape(item.icon)}"></i>`}
-          ${escape(item.label)}
-        </span>
-      `).join("");
-    }
-
-    // 核心定位卡
-    const coreGrid = renderTarget("core-grid");
-    if (coreGrid && data.corePositioning) {
-      coreGrid.innerHTML = data.corePositioning.map(c => `
-        <article class="feature bento-card reveal">
-          <div class="feature__icon"><i class="fa-solid ${escape(c.icon)}"></i></div>
-          <h3>${escape(c.title)}</h3>
-          <p>${escape(c.desc)}</p>
-        </article>
-      `).join("");
-    }
-
-    // Featured Projects：首頁只呈現資料中真正標為 Tier 1 的專案，
-    // 並全部使用精簡版型。Tier 2/3 仍完整保留在 Projects 頁，避免把
-    // 不同內容密度硬塞進同一個首頁 grid，造成空洞與錯位。
-    const featProj = renderTarget("featured-projects");
-    if (featProj && data.projects) {
-      const top = visibleProjects()
-        .filter(p => (p.tier || 2) === 1)
-        .slice(0, 2);
-      featProj.innerHTML = top
-        .map(p => projectCardHTML(p, { featured: true }))
-        .join("");
-    }
-
-    // Featured Research（全部，通常 1–2 筆）
-    const featRes = renderTarget("featured-research");
-    if (featRes && data.research) {
-      featRes.innerHTML = data.research.map(researchCardHTML).join("");
-    }
-  }
-
-
-  /* =====================================================
-     5-3. Projects：完整列表（三層真實分級）
-     ===================================================== */
-  /**
-   * Projects 的分層與可見性都由 js/data.js 的 tier / visible 欄位決定，
-   * 不再在這裡維護一份 id 白名單——分層是「內容策展決策」，屬於資料，
-   * 不屬於渲染邏輯；要調整順位或把開發中的專案放出來，只需要改 data.js。
-   * visible:false 的專案完全不進 DOM（不是 CSS 隱藏），避免把還沒準備好
-   * 對外的專案洩漏在原始碼或搜尋結果裡。
-   */
-  const visibleProjects = () =>
-    (data.projects || []).filter(p => p.visible !== false);
-  const byTier = (list, tier) => list.filter(p => (p.tier || 2) === tier);
-
-  function renderProjects() {
-    const grid = renderTarget("projects-grid");
-    if (!grid || !data.projects) return;
-    const list = visibleProjects();
-    const tier1 = byTier(list, 1);
-    const tier2 = byTier(list, 2);
-    const tier3 = byTier(list, 3);
-
-    grid.innerHTML = `
-      ${tier1.length ? `<div class="project-tier1">${tier1.map(projectFeaturedHTML).join("")}</div>` : ""}
-      ${tier2.length ? `<div class="project-tier2">${tier2.map(p => projectCardHTML(p)).join("")}</div>` : ""}
-      ${tier3.length ? `<div class="project-tier3">${tier3.map(projectRowHTML).join("")}</div>` : ""}
-    `;
-  }
-
-  /**
-   * Tier 1 — Projects 頁精選案例：橫向、artifact 與內容並排、只放
-   * 「這是什麼／做了什麼／為什麼重要」等級的濃縮內容，不放 highlights
-   * 條列、不放整排 tag（design-system/MASTER.md §11）。目前還沒有
-   * Case Study 詳細頁，所以只放驗證過真的有效的 GitHub/Demo 連結，
-   * 不放「View Case Study」——按鈕不能指向不存在的頁面。
-   */
-  function projectFeaturedHTML(p) {
-    const s = statusMap[p.status] || statusMap["planned"];
-    const hasGithub = !!(p.github && p.github !== "#");
-    const hasDemo = !!(p.demo && p.demo !== "#");
-    const links = [
-      p.caseStudy
-        ? `<a class="card__case-cta" href="${escape(p.caseStudy)}">View Case Study <i class="fa-solid fa-arrow-right"></i></a>`
-        : "",
-      hasGithub ? `<a href="${escape(p.github)}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>` : "",
-      hasDemo ? `<a href="${escape(p.demo)}" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>` : "",
-    ].filter(Boolean).join("");
-
-    return `
-      <article id="project-${escape(p.id)}" class="project-feature project-feature--${escape(p.id)} reveal">
-        ${projectThumbnailHTML(p, "project-feature__thumb")}
-        <div class="project-feature__body">
-          <div class="card__header">
-            <div>
-              <span class="card__kicker">Featured</span>
-              <h3 class="card__title">${escape(p.name)}</h3>
-            </div>
-            <span class="status ${s.cls}">${s.text}</span>
-          </div>
-          <p class="card__summary">${escape(p.summary)}</p>
-          <div class="card__meta">
-            <b>角色：</b>${escape(p.role || "—")}${
-              (p.tech || []).length ? ` &middot; ${(p.tech || []).slice(0, 4).map(escape).join(" / ")}` : ""
-            }
-          </div>
-          ${links ? `<div class="card__footer project-feature__links">${links}</div>` : ""}
-        </div>
-      </article>
-    `;
-  }
-
-  /**
-   * Tier 3 — 附屬／索引專案：緊湊列表列，不給縮圖，避免版面為了對稱
-   * 硬塞一張用不到的卡（design-system/MASTER.md §11）。
-   */
-  function projectRowHTML(p) {
-    const hasGithub = !!(p.github && p.github !== "#");
-    const hasDemo = !!(p.demo && p.demo !== "#");
-    const link = hasDemo
-      ? `<a href="${escape(p.demo)}" target="_blank" rel="noopener">Demo</a>`
-      : hasGithub
-        ? `<a href="${escape(p.github)}" target="_blank" rel="noopener">GitHub</a>`
-        : `<span class="card__link-placeholder">尚未公開</span>`;
-    return `
-      <div id="project-${escape(p.id)}" class="project-row">
-        <span class="project-row__name">${escape(p.name)}</span>
-        <span class="project-row__tech">${(p.tech || []).slice(0, 4).map(escape).join(" / ")}</span>
-        <span class="project-row__link">${link}</span>
-      </div>
-    `;
-  }
-
-  /**
-   * 專案卡渲染。
-   * @param {object}  p
-   * @param {object}  [opts]
-   * @param {boolean} [opts.featured=false]  Tier 1（首頁精選案例）用：
-   *   降密度——拿掉 highlights／雙連結，角色與技術併成一行，footer 換成
-   *   單一「View Case Study」（design-system/MASTER.md §11）。projects.html
-   *   的完整列表與首頁 Tier 2/3 都不傳這個 flag，維持原本完整內容。
-   */
-  function projectThumbnailHTML(p, extraClass = "") {
-    if (p.access === "personal" && !p.image) return "";
-    const classes = `card__thumb ${extraClass}`.trim();
-    if (!p.image) {
-      return `<div class="${classes}" aria-hidden="true"><span>${escape(p.slug || p.name)}</span></div>`;
-    }
-    return `<a class="${classes} card__thumb--image" href="${escape(p.image.original || p.image.src)}"
-               target="_blank" rel="noopener" aria-label="${escape(p.name)}：開啟完整介面截圖（新分頁）">
-              <img src="${escape(p.image.src)}" alt="${escape(p.image.alt)}"
-                   width="${p.image.width}" height="${p.image.height}" loading="lazy" decoding="async" />
-            </a>`;
-  }
-
-  function projectCardHTML(p, opts = {}) {
-    const featured = !!opts.featured;
-    const id = escape(p.id || "default");
-    const personal = p.access === "personal";
-    const s = personal
-      ? { cls: "status--planned", text: "個人使用" }
-      : statusMap[p.status] || statusMap["planned"];
-    const tags = (p.tech || []).map(t => `<span class="tag">${escape(t)}</span>`).join("");
-    const highlights = (p.highlights || [])
-      .map(h => `<li>${escape(h)}</li>`).join("");
-    const hasDemo = !!(p.demo && p.demo !== "#");
-    const demoLink = hasDemo
-      ? `<a href="${escape(p.demo)}" target="_blank" rel="noopener">
-           <i class="fa-solid fa-up-right-from-square"></i> Live Demo
-         </a>`
-      : "";
-
-    const metaLine = featured
-      ? `<div class="card__meta"><b>角色：</b>${escape(p.role || "—")}${
-          (p.tech || []).length ? ` &middot; ${(p.tech || []).slice(0, 3).map(escape).join(" / ")}` : ""
-        }</div>`
-      : `<div class="card__meta"><b>角色：</b>${escape(p.role || "—")}</div>`;
-
-    // 首頁 Tier 1 的 CTA：有真實案例研究頁才寫「View Case Study」並指過去，
-    // 沒有就退回「View Project」指到 projects.html 的錨點。精選專案不等於
-    // 案例研究，按鈕不能承諾一個不存在的頁面（design-system/MASTER.md §20）。
-    // GitHub 連結只在真的有效時才渲染——p.github 是空字串代表「查證過
-    // 沒有公開 repo」，不能落回 "#" 顯示一個會 404 的假按鈕
-    // （design-system/MASTER.md §9）。
-    const hasGithub = !!(p.github && p.github !== "#");
-    const githubLink = hasGithub
-      ? `<a href="${escape(p.github)}" target="_blank" rel="noopener">
-           <i class="fa-brands fa-github"></i> GitHub
-         </a>`
-      : "";
-    const footer = featured
-      ? `<div class="card__footer">
-           <a class="card__case-cta" href="${p.caseStudy ? escape(p.caseStudy) : `projects.html#project-${id}`}">
-             ${p.caseStudy ? "View Case Study" : "View Project"} <i class="fa-solid fa-arrow-right"></i>
-           </a>
-         </div>`
-      : personal
-        ? `<div class="card__footer"><span class="card__meta">原始碼與使用網址未公開展示</span></div>`
-        : hasGithub || hasDemo
-          ? `<div class="card__footer">${githubLink}${demoLink}</div>`
-          : "";
-
-    return `
-      <article id="project-${id}" class="card project-card project-card--${id}${featured ? " project-card--featured" : ""} reveal">
-        ${projectThumbnailHTML(p)}
-        <div class="card__header">
-          <div>
-            <span class="card__kicker">Project</span>
-            <h3 class="card__title">${escape(p.name)}</h3>
-          </div>
-          <span class="status ${s.cls}">${s.text}</span>
-        </div>
-        <p class="card__summary">${escape(p.summary)}</p>
-        ${metaLine}
-        ${!featured && highlights ? `<ul class="card__highlights">${highlights}</ul>` : ""}
-        ${!featured ? `<div class="tag-list">${tags}</div>` : ""}
-        ${footer}
-      </article>
-    `;
-  }
-
-
-  /* =====================================================
-     5-4. Research：完整列表
-     ===================================================== */
-  function renderResearch() {
-    const grid = renderTarget("research-grid");
-    if (!grid || !data.research) return;
-    grid.innerHTML = data.research.map(researchCardHTML).join("");
-  }
-
-  function researchCardHTML(r) {
-    const s = statusMap[r.status] || statusMap["planned"];
-    const tags = (r.keywords || [])
-      .map(k => `<span class="tag">${escape(k)}</span>`).join("");
-    const highlights = (r.highlights || [])
-      .map(h => `<li>${escape(h)}</li>`).join("");
-    const links = r.links || {};
-    const linkRow = Object.entries(links).map(([k, v]) => {
-      if (!v || v === "#") return "";
-      const newTab = /^(?:https?:|.*\.pdf(?:[?#]|$))/i.test(v);
-      return `<a href="${escape(v)}"${newTab ? ' target="_blank" rel="noopener"' : ""}>
-                <i class="fa-solid ${newTab ? "fa-up-right-from-square" : "fa-arrow-right"}" aria-hidden="true"></i> ${escape(k)}
-              </a>`;
-    }).join("");
-
-    return `
-      <article class="card research-card reveal">
-        <div class="card__header">
-          <div>
-            <span class="section-eyebrow section-eyebrow--compact">${escape(r.type)}</span>
-            <h3 class="card__title card__title--spaced">${escape(r.title)}</h3>
-          </div>
-          <span class="status ${s.cls}">${s.text}</span>
-        </div>
-        <p class="card__summary">${escape(r.summary)}</p>
-        ${highlights ? `<ul class="card__highlights">${highlights}</ul>` : ""}
-        <div class="tag-list">${tags}</div>
-        ${linkRow ? `<div class="card__footer">${linkRow}</div>` : ""}
-      </article>
-    `;
-  }
-
-
-  /* =====================================================
-     5-5. Resume：教育 / 經歷 / 獲獎 / 技能
-     ===================================================== */
-  function renderResume() {
-    const ed = renderTarget("resume-education");
-    if (ed && data.resume) ed.innerHTML = timelineHTML(data.resume.education);
-
-    const ex = renderTarget("resume-experience");
-    if (ex && data.resume) ex.innerHTML = timelineHTML(data.resume.experience);
-
-    const aw = renderTarget("resume-awards");
-    if (aw && data.resume) aw.innerHTML = timelineHTML(data.resume.awards);
-
-    renderSkills();
-  }
-
-  /* 標題用 h3 而不是 h4：這一頁的 section 標題是 h2，用 h4 會跳級
-     （design-system/MASTER.md §4.2）。org 留空時整行不渲染——沒有確認的
-     單位就不要放一行看起來像單位的字。 */
-  function timelineHTML(items) {
-    if (!items || !items.length) return "";
-    return items.map(it => `
-      <div class="timeline__item reveal">
-        <div class="timeline__date">${escape(it.date)}</div>
-        <h3 class="timeline__title">${escape(it.title)}</h3>
-        ${it.org ? `<div class="timeline__org">${escape(it.org)}</div>` : ""}
-        ${it.desc ? `<p>${escape(it.desc)}</p>` : ""}
-        ${it.tech ? `<p class="timeline__tech">${escape(it.tech)}</p>` : ""}
-      </div>
-    `).join("");
-  }
-
-  /* 技能改成「分組 + 實際用在哪」，不再有百分比或進度條。清單用純文字以
-     「·」分隔而不是一整片 badge——badge 牆會讓每一項看起來一樣重要，反而
-     讓真正有專案佐證的能力被稀釋。 */
-  function renderSkills() {
-    const root = renderTarget("skills-groups");
-    if (!root || !data.skills) return;
-    root.innerHTML = data.skills.map(g => `
-      <section class="skill-group reveal">
-        <h3 class="skill-group__title">
-          <i class="fa-solid ${escape(g.icon)}" aria-hidden="true"></i> ${escape(g.label)}
-        </h3>
-        <p class="skill-group__items">${(g.items || []).map(escape).join(" · ")}</p>
-        ${g.evidence ? `<p class="skill-group__evidence">${escape(g.evidence)}</p>` : ""}
-      </section>
-    `).join("");
-  }
-
-
-  /* =====================================================
-     5-6. Contact：渲染聯絡卡片 + 表單前端驗證
-     ===================================================== */
-  function renderContact() {
-    const list = renderTarget("contact-list");
-    if (list && data.contacts) {
-      // 整列都是連結（原本只有 label 是 <a>，實測只有 42×20，遠低於
-      // 44px 基準）。mailto: 不該開新分頁，只有外部 http(s) 才加 target
-      // 與 rel（design-system/MASTER.md §15/§18）。
-      list.innerHTML = data.contacts.map(c => {
-        const external = /^https?:/i.test(c.href);
-        const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-        return `
-        <li class="reveal">
-          <a class="contact-list__link" href="${escape(c.href)}"${attrs}
-             aria-label="${escape(c.label)}：${escape(c.value)}">
-            <i class="${escape(c.icon.startsWith('fa-brands') ? c.icon : 'fa-solid ' + c.icon)}" aria-hidden="true"></i>
-            <span class="contact-list__body">
-              <strong>${escape(c.label)}</strong>
-              <small>${escape(c.value)}${c.hint ? ` · ${escape(c.hint)}` : ""}</small>
-            </span>
-            ${external ? '<i class="fa-solid fa-arrow-up-right-from-square contact-list__ext" aria-hidden="true"></i>' : ""}
-          </a>
-        </li>`;
-      }).join("");
-    }
-
-    const form = renderTarget("contact-form");
-    if (form) {
-      form.addEventListener("submit", e => {
-        e.preventDefault();
-        const status = renderTarget("form-status", form);
-        if (!status) return;
-        const name   = form.elements["name"].value.trim();
-        const email  = form.elements["email"].value.trim();
-        const msg    = form.elements["message"].value.trim();
-        status.classList.remove("form__status--success", "form__status--warning");
-        if (!name || !email || !msg) {
-          status.classList.add("form__status--warning");
-          status.textContent = "請填寫姓名、Email 與訊息內容。";
-          return;
-        }
-        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRe.test(email)) {
-          status.classList.add("form__status--warning");
-          status.textContent = "Email 格式看起來不太對，請再確認。";
-          return;
-        }
-        // 第一版尚未串後端，先顯示成功訊息
-        status.classList.add("form__status--success");
-        status.textContent = `感謝你的訊息！（前端表單，尚未串接後端，可改寄到 ${data.profile.email}）`;
-        form.reset();
-      });
-    }
-  }
-
-
-  /* =====================================================
-     6. 初始化（依當頁存在的 DOM 自動觸發）
-     ===================================================== */
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
     initFooter();
-    renderHome();
-    renderProjects();
-    renderResearch();
-    renderResume();
-    renderContact();
     initReveal();
   });
 })();

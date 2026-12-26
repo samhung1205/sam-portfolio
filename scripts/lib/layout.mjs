@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { fillIcons } from "./icons.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const SRC = join(HERE, "..", "..", "_src");
@@ -51,7 +52,8 @@ export const SITE_CONFIG = JSON.parse(
    css/js）都跟著換一次。
    單一計算、單一來源——build.mjs 與 sync-notion.mjs 都經由這裡的
    renderPage() 拿到同一個版本字串，不需要各自維護。 */
-const VERSIONED_ASSET_PATHS = ["css/style.css", "css/article.css", "js/data.js", "js/main.js"];
+/* js/data.js 自 2026-12 起只在建置時讀取，瀏覽器不載入，所以不列入。 */
+const VERSIONED_ASSET_PATHS = ["css/style.css", "css/article.css", "js/main.js"];
 
 function computeBuildVersion() {
   const hash = createHash("sha256");
@@ -94,6 +96,7 @@ const SHELL_SOURCE_PATHS = [
   join(SRC, "layouts", "base.html"),
   join(SRC, "config", "nav.json"),
   join(SRC, "config", "site.json"),
+  join(ROOT, "scripts", "lib", "icons.mjs"),
 ];
 
 function computeShellVersion() {
@@ -130,7 +133,6 @@ export function loadNavConfig() {
  * @param {string}  page.content         <main> 內容（原樣，含縮排）
  * @param {string}  page.canonicalPath   相對 production root 的公開路徑；首頁用空字串
  * @param {string}  [page.ogType]        Open Graph 類型，預設 website
- * @param {boolean} [page.showBrand]     false 時「完全不輸出」brand DOM 節點
  * @param {string[]}[page.extraCss]      額外樣式表（相對站台根目錄）
  * @param {string}  [page.banner]        <body> 後的註解行
  * @param {string}  [page.pathPrefix]    子目錄頁面用 "../"
@@ -146,42 +148,13 @@ export function renderPage(page, nav) {
     `${pathPrefix}assets/files/resume.pdf?v=${RESUME_VERSION}`
   );
 
-  // showBrand === false → 輸出「空」的 <span class="nav__brand-text"></span>，
-  // 不省略節點本身。
-  //
-  // KNOWN-DEBT（Phase 2 Commit 1A，待 Phase 3 處理）：
-  // 原本假設「完全不輸出節點」才是安全作法，但實測推翻了這個假設——
-  // .nav__brand 是 flex 且有 gap:12px，即使子節點是 0x0，只要「存在」就會
-  // 占用一份 gap。拿掉節點本身會讓 .nav__brand 少 12px 寬，而 .nav__inner
-  // 是三個 flex 子項（brand / toggle / <nav>）用 space-between，中間那個
-  // toggle 因此被往左推 6px——在 768px 與 375px 用瀏覽器實測到
-  // .nav__toggle 的 x 座標從 431→425、214→208。1440px 因為 toggle 是
-  // display:none 所以量不出差異，但 768px 以下是真實可見的位移。
-  // 空節點才是「與重構前逐位元組等價之外，唯一 render 出來完全零視覺差異」
-  // 的作法，所以這裡刻意保留一個空節點，而不是省略它。
-  // 這是暫時的排版補丁，不是刻意的設計決策；等 Phase 3 重新設計 navbar／
-  // 首頁品牌顯示邏輯時，這個空節點連同 showBrand 這個概念都應該一併移除。
-  const brandHtml =
-    page.showBrand === false
-      ? '\n        <span class="nav__brand-text"></span>'
-      : [
-          "",
-          '        <span class="nav__brand-text">',
-          `          <strong>${nav.brand.name}</strong>`,
-          `          <small>${nav.brand.role}</small>`,
-          "        </span>",
-        ].join("\n");
-
   const navItems = nav.items
     .map((i) => `          <li><a class="nav__link" href="${pathPrefix}${i.href}">${i.label}</a></li>`)
     .join("\n");
 
-  // Contact 現在指向站內的 Resume 聯絡區。一般站內路徑需要和導覽項目
-  // 一樣套用 pathPrefix，才能從 case-studies/ 與 articles/ 等巢狀頁面
-  // 正確回到網站根目錄；mailto:/https:/# 等特殊目標則維持原值。
-  const contactHref = /^(?:[a-z][a-z\d+.-]*:|#)/i.test(nav.contact.href)
-    ? nav.contact.href
-    : `${pathPrefix}${nav.contact.href}`;
+  const footerLinks = (nav.footer ?? [])
+    .map((i) => `        <a href="${pathPrefix}${i.href}">${i.label}</a>`)
+    .join("\n");
 
   const extraCss = (page.extraCss ?? [])
     .map((href) => `\n  <link rel="stylesheet" href="${pathPrefix}${href}?v=${BUILD_VERSION}" />`)
@@ -195,6 +168,8 @@ export function renderPage(page, nav) {
     siteName: SITE_CONFIG.name,
     siteLocale: SITE_CONFIG.locale,
     twitterCard: SITE_CONFIG.twitterCard,
+    shareImageUrl: `${SITE_CONFIG.url}/${SITE_CONFIG.shareImage}`,
+    shareImageAlt: SITE_CONFIG.shareImageAlt,
     pathPrefix,
     extraCss,
     buildVersion: BUILD_VERSION,
@@ -206,15 +181,16 @@ export function renderPage(page, nav) {
     brandHref: nav.brand.href,
     brandAriaLabel: nav.brand.ariaLabel,
     brandLogo: nav.brand.logo,
-    brandLogoAlt: nav.brand.logoAlt,
-    brandHtml,
+    brandName: nav.brand.name,
     menuId: nav.menuId,
     navItems,
-    contactHref,
-    contactLabel: nav.contact.label,
   });
 
-  const footer = fill(readPart("partials/footer.html"), { pathPrefix, buildVersion: BUILD_VERSION });
+  const footer = fillIcons(fill(readPart("partials/footer.html"), {
+    pathPrefix,
+    footerLinks,
+    buildVersion: BUILD_VERSION,
+  }));
 
   const out = fill(readPart("layouts/base.html"), {
     head,

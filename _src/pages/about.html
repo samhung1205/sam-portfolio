@@ -1,35 +1,26 @@
 <!--meta
 {
-  "title": "About · Sam Hung",
-  "description": "從應用數學走到軟體與 AI 工程：我怎麼看問題、怎麼決定邊界，以及目前的方向。"
+  "title": "關於 · Sam Hung",
+  "description": "我是洪紹鈞，讀應用數學，也寫程式。這一頁說我的做事方式，以及學經歷與獎項。"
 }
 -->
-    <!-- ===== Header ===== -->
+    <!-- ===== 頁首 ===== -->
     <section class="section about-hero page-hero page-hero--about">
       <div class="container about-hero__grid">
-        <div class="fade-in">
-          <span class="section-eyebrow">About</span>
+        <div>
           <h1>關於我</h1>
-          <p class="page-intro about-lede">
-            我是洪紹鈞，應用數學背景，現在做軟體與 AI 工程。
-            這一頁講的是我怎麼看問題、怎麼決定系統的邊界，
-            以及為什麼我最後總是先處理「誰可以碰什麼」再處理功能。
-          </p>
-          <p class="about-pointer">
-            學經歷與技能清單在 <a href="resume.html">Resume</a>；
-            實際做出來的東西在 <a href="projects.html">Projects</a>。
-          </p>
+          <p class="page-intro about-lede">我是洪紹鈞，讀應用數學，也寫程式。大學在臺師大數學系，現在是陽明交大數學建模與科學計算的碩士生。</p>
+          <p class="about-lede">應用數學給我的是一個習慣：動手之前，先把問題講清楚。做網站、分析資料、檢查 AI 的回答，我都從這裡開始。</p>
         </div>
-
-        <aside class="profile-snapshot fade-in" aria-labelledby="profile-snapshot-title">
+        <aside class="profile-snapshot" aria-labelledby="profile-snapshot-title">
           <header class="profile-snapshot__header">
-            <span class="section-eyebrow">At a Glance</span>
+            <p>At a Glance</p>
             <h2 id="profile-snapshot-title">專業概覽</h2>
           </header>
           <dl class="profile-snapshot__list">
             <div class="profile-snapshot__row">
               <dt>Role</dt>
-              <dd>Software / AI Engineer</dd>
+              <dd>Research and software development</dd>
             </div>
             <div class="profile-snapshot__row">
               <dt>Foundation</dt>
@@ -37,103 +28,113 @@
             </div>
             <div class="profile-snapshot__row">
               <dt>Builds</dt>
-              <dd>AI systems · Computer vision · Data tools</dd>
+              <dd><span>AI systems ·</span> <span>Computer vision ·</span> <span>Data tools</span></dd>
             </div>
             <div class="profile-snapshot__row">
               <dt>Approach</dt>
-              <dd>Clear boundaries · Verifiable results · Maintainable systems</dd>
+              <dd><span>Clear boundaries ·</span> <span>Verifiable results ·</span> <span>Maintainable systems</span></dd>
             </div>
             <div class="profile-snapshot__row">
               <dt>Current</dt>
-              <dd>Master’s thesis <span class="profile-snapshot__state">Completed · Sep 2026</span></dd>
+              <dd><span>Master’s thesis</span> <span class="profile-snapshot__state">Completed · Sep 2026</span></dd>
             </div>
           </dl>
         </aside>
       </div>
     </section>
 
-    <!-- ===== Math -> Engineering -> AI ===== -->
+    <!-- ===== 做事方式 ===== -->
     <section class="section section--alt">
       <div class="container">
-        <div class="about-prose reveal">
-          <span class="section-eyebrow">Background</span>
-          <h2>從數學到工程，中間那一段</h2>
-          <p>
-            應用數學訓練給我的不是公式，是一套把混亂問題講清楚的習慣：
-            先問「要衡量什麼」，再問「用什麼結構表達它」，最後才問「怎麼算」。
-            機率統計、最佳化與數值方法都在做同一件事——在資訊不完整的情況下做出可辯護的決定。
-          </p>
-          <p>
-            寫程式之後我才發現，這套習慣最值錢的地方不在建模，而在系統設計。
-            大部分難以維護的系統並不是演算法錯了，而是沒有人講清楚哪一層可以做什麼決定。
-            捷運人流的 PageRank 模型後來變成 MetroPulse 的推薦引擎，
-            靠的也不是模型多複雜，而是把「熱門度、連結強度、偏好、成本」拆成四個能各自檢查的分數。
-          </p>
-          <p>
-            現在做 AI 工程，我的判斷標準沒有變：模型能不能用，取決於它周圍的系統
-            有沒有把權限、資料流與失敗情況定義清楚。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== How I work ===== -->
-    <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">How I Work</span>
-          <h2>三個我實際會做的決定</h2>
-          <p class="about-note">以下每一項都能在 <a href="case-studies/yolo-system.html">YOLO System 案例研究</a>裡找到對應的實作。</p>
+        <header class="section-header">
+          <h2>我的做事方式</h2>
+          <p>不管做網站、工具還是研究，我都照這三個步驟走。</p>
         </header>
-
-        <div class="principles">
-          <article class="principle reveal">
-            <h3>先立邊界，再談功能</h3>
-            <p>
-              重構 YOLO System 時，我沒有從「加什麼功能」開始，而是先把資料庫、模型與外部 API
-              的存取權從 UI 手上拿走。邊界立好之後，加一個 Web 前端就從「重寫一次」變成純前端工作。
-            </p>
+        <div class="work-grid work-grid--three">
+          <article class="card project-card project-card--small is-linked reveal">
+            <div class="card__thumb card__thumb--image"><img src="assets/images/previews/Shunlu.webp" width="1374" height="793" alt="順路的畫面，選出發站和時段後，在路線圖上標出三個推薦站" loading="lazy" decoding="async" /></div>
+            <div class="card__body">
+              <p class="card__kind">以順路為例</p>
+              <h3 class="card__title">先把問題講清楚</h3>
+              <p class="card__summary">「下一站去哪」先拆成要衡量什麼、用什麼結構表達、怎麼算，再開始寫程式。</p>
+              <div class="card__footer">
+                <a class="card__case-cta" href="https://metro-go.pages.dev/study" target="_blank" rel="noopener">看順路的算法<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+              </div>
+            </div>
           </article>
-          <article class="principle reveal">
-            <h3>讓錯誤設定當場失敗</h3>
-            <p>
-              把密鑰搬到環境變數不難，難的是確保沒有人忘記設。所以後端啟動時會檢查
-              <code>SECRET_KEY</code> 是否仍是預設值：開發環境印警告，production 直接拒絕啟動。
-              寫在文件裡提醒自己，不如讓程式替我擋下來。
-            </p>
+          <article class="card project-card project-card--small is-linked reveal">
+            <div class="card__thumb card__thumb--image"><img src="assets/images/previews/YoloSystem.webp" width="888" height="500" alt="YOLO System 的偵測結果，空拍港口影像上框出船艦、飛機和車輛" loading="lazy" decoding="async" /></div>
+            <div class="card__body">
+              <p class="card__kind">以 YOLO System 為例</p>
+              <h3 class="card__title">先定好界線</h3>
+              <p class="card__summary">畫面不能直接碰資料庫和模型，AI 只能讀資料。它講錯話，也不會弄壞資料。</p>
+              <div class="card__footer">
+                <a class="card__case-cta" href="case-studies/yolo-system.html">看案例研究<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+              </div>
+            </div>
           </article>
-          <article class="principle reveal">
-            <h3>先想清楚最壞情況能壞到哪</h3>
-            <p>
-              Agent 層的工具全部唯讀、不提供任何寫入操作，非 admin 強制只能查自己的資料。
-              這樣「agent 講錯話」的最壞結果就止於一段錯誤的文字，而不是資料損毀。
-            </p>
+          <article class="card project-card project-card--small is-linked reveal">
+            <div class="card__thumb card__thumb--image"><img src="assets/images/previews/Harbor.webp" width="1200" height="848" alt="港口空拍影像，船艦、車輛與飛機都被綠色方框標註出來" style="object-position: center 55%" loading="lazy" decoding="async" /></div>
+            <div class="card__body">
+              <p class="card__kind">以碩士論文為例</p>
+              <h3 class="card__title">結果附上依據</h3>
+              <p class="card__summary">除了寫出進步多少，也寫明哪些結果還不能下定論。</p>
+              <div class="card__footer">
+                <a class="card__case-cta" href="research.html#thesis-overview">看研究摘要<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Direction ===== -->
-    <section class="section section--alt">
-      <div class="container">
-        <div class="about-prose reveal">
-          <span class="section-eyebrow">Direction</span>
-          <h2>目前的方向</h2>
-          <p>
-            短期想做的是把 agent 從「能回答」推到「能被驗證」。
-            YOLO System 的 agent 層已經有一套 component eval，用手寫案例檢查回答有沒有捏造
-            不存在的類別或信心度數值；我想把這件事做得更系統化，而不是靠人工抽查。
-          </p>
-          <p>
-            中期目標是軟體工程師或 AI 工程師的職位——尤其是需要同時處理模型與系統邊界的那種。
-            我也持續把 AI 工作流程做成個人使用的工具，處理第三方資料同步、重試、權限與用量管理，
-            並建立自動化檢查。各專案的完成與部署階段不同；YOLO System 核心功能已完成，
-            持續維護與優化，目前尚未部署公開網站。
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="projects.html">看實際做了什麼</a>
-            <a class="btn btn--ghost" href="research.html">研究方向</a>
-          </div>
+    <!-- ===== 學經歷 ===== -->
+    <section class="section">
+      <div class="container split split--even">
+        <div>
+          <h2>學經歷與獎項</h2>
+          <p>這裡只列重點。技術能力、專案經驗和 PDF 都在履歷頁。</p>
+          <div class="btn-row"><a class="btn btn--ghost" href="resume.html">看完整履歷</a></div>
+        </div>
+        <ul class="timeline">
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2024 – 至今</div>
+            <h3 class="timeline__title">陽明交通大學碩士班</h3>
+            <div class="timeline__org">數學建模與科學計算，預計 2027 年 3 到 4 月畢業</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2024 – 2026</div>
+            <h3 class="timeline__title">微積分課程教學助理</h3>
+            <div class="timeline__org">陽明交通大學，獲 114 學年度優良教學助理獎</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2026</div>
+            <h3 class="timeline__title">台積電 IT CareerHack 冠軍</h3>
+            <div class="timeline__org">團隊參賽，我負責 AI Agent 提示詞的調校和測試</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2022</div>
+            <h3 class="timeline__title">Applied Mathematics Conference 最佳研究獎</h3>
+            <div class="timeline__org">臺北捷運人流分析</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2020 – 2024</div>
+            <h3 class="timeline__title">臺灣師範大學數學系</h3>
+            <div class="timeline__org">學士</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 聯絡 ===== -->
+    <section class="section section--ink section--compact">
+      <div class="container cta-band">
+        <div>
+          <h2>想聊聊？</h2>
+          <p>合作、工作機會、課業或作品的問題，都可以寫信給我。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">寫信給我</a>
         </div>
       </div>
     </section>

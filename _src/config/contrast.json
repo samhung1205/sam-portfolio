@@ -150,12 +150,92 @@
       "threshold": 3,
       "wcag": "WCAG 2.1 SC 1.4.11 AA",
       "phase": 2
+    },
+    {
+      "id": "text-on-ink",
+      "foregroundToken": "--color-on-ink",
+      "backgroundToken": "--color-ink",
+      "context": "深色區塊（服務、聯絡、頁尾）的標題與連結",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
+    },
+    {
+      "id": "muted-text-on-ink",
+      "foregroundToken": "--color-on-ink-muted",
+      "backgroundToken": "--color-ink",
+      "context": "深色區塊的說明文字",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
+    },
+    {
+      "id": "muted-text-on-ink-raised",
+      "foregroundToken": "--color-on-ink-muted",
+      "backgroundToken": "--color-ink-raised",
+      "context": "服務項目 hover 時的說明文字",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
+    },
+    {
+      "id": "accent-text-on-ink",
+      "foregroundToken": "--color-on-ink-accent",
+      "backgroundToken": "--color-ink",
+      "context": "深色區塊的 Email 與箭頭",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
+    },
+    {
+      "id": "button-text-on-primary",
+      "foregroundToken": "--color-surface",
+      "backgroundToken": "--color-primary",
+      "context": "銅色主按鈕與導覽列「聯絡」的文字",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
+    },
+    {
+      "id": "muted-text-on-bg-alt",
+      "foregroundToken": "--color-text-muted",
+      "backgroundToken": "--color-bg-alt",
+      "context": "淺灰區塊的說明文字",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
+    },
+    {
+      "id": "focus-ring-on-ink",
+      "foregroundToken": "--color-line",
+      "backgroundToken": "--color-ink",
+      "context": "深色區塊的 :focus-visible 外框",
+      "category": "ui-boundary",
+      "threshold": 3,
+      "wcag": "WCAG 2.1 SC 1.4.11 AA",
+      "phase": 2
+    },
+    {
+      "id": "snapshot-state-on-surface",
+      "foregroundToken": "--color-warning",
+      "backgroundToken": "--color-surface",
+      "context": "關於頁專業概覽的完成狀態（.profile-snapshot__state）疊在卡片背景",
+      "category": "normal-text",
+      "threshold": 4.5,
+      "wcag": "WCAG 2.1 SC 1.4.3 AA",
+      "phase": 2
     }
   ],
   "phase3Debt": [
     {
       "id": "dark-mode-pairs-tbd",
-      "note": "Dark mode 尚未實作。--legacy-dark-primary-rgb / --legacy-dark-accent-rgb（css/style.css :root）目前只作裝飾用途（背景色調、box-shadow 光暈），不是任何文字前景色，因此現階段沒有可驗證的 dark-mode 文字對比 pair。Phase 3 定義 dark 模式的背景／文字 token 後，需在這裡補上實際 pair 並轉為 phase:3、納入強制驗證。",
+      "note": "Dark mode 尚未實作。舊的 --legacy-dark-* token 已於 2026-12-26 隨未使用的表單樣式移除，現階段沒有可驗證的 dark-mode 文字對比 pair。Phase 3 定義 dark 模式的背景／文字 token 後，需在這裡補上實際 pair 並轉為 phase:3、納入強制驗證。",
       "evaluated": false
     }
   ]

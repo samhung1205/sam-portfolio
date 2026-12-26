@@ -20,6 +20,7 @@ import { mkdir, readFile, writeFile, readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderPage, loadNavConfig } from "./lib/layout.mjs";
+import { icon } from "./lib/icons.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE = process.argv.includes("--fixture");
@@ -321,7 +322,7 @@ async function blocksToHtml(blocks = []) {
       case "file": {
         const url = d.url || d.external?.url || d.file?.url;
         if (url)
-          html += `<p><a href="${escapeAttr(url)}" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> ${escapeHtml(
+          html += `<p><a href="${escapeAttr(url)}" target="_blank" rel="noopener">${icon("up-right-from-square")} ${escapeHtml(
             plainOf(d.caption) || url
           )}</a></p>`;
         break;
@@ -388,7 +389,7 @@ function articleItemHtml(a) {
     `<h3 class="article-item__title"><a href="articles/${a.slug}.html">${escapeHtml(a.title)}</a></h3>`,
     summary ? `<p class="article-item__summary">${escapeHtml(summary)}</p>` : "",
     tags ? `<div class="tag-list">${tags}</div>` : "",
-    `<span class="article-item__cue" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>`,
+    `<span class="article-item__cue" aria-hidden="true">${icon("arrow-right")}</span>`,
   ].filter(Boolean);
   return `          <li class="article-item reveal">\n${rows.map((r) => `            ${r}`).join("\n")}\n          </li>`;
 }
@@ -396,12 +397,11 @@ function articleItemHtml(a) {
 function listingPageHtml(articles) {
   const items = articles.map(articleItemHtml).join("\n");
   const main = `    <section class="section page-hero page-hero--articles">
-      <div class="container reveal">
-        <span class="section-eyebrow">Articles</span>
+      <div class="container">
         <h1>文章筆記</h1>
         <p class="page-intro articles-intro">
           讀書筆記與技術整理，在 Notion 寫、自動同步到這裡。
-          這裡放的是「我在學什麼、怎麼記」——做出來的東西在 <a href="projects.html">Projects</a>。
+          這裡放的是「我在學什麼、怎麼記」——做出來的東西在 <a href="projects.html">作品頁</a>。
         </p>
       </div>
     </section>
@@ -419,8 +419,8 @@ function listingPageHtml(articles) {
       </div>
     </section>`;
   return pageShell({
-    title: "Articles · Sam Hung",
-    description: "Sam Hung 的技術文章與筆記：AI Agent、演算法、軟體工程與數學。",
+    title: "文章 · Sam Hung",
+    description: "洪紹鈞的技術文章與筆記：AI、演算法、軟體工程與數學。",
     canonicalPath: "articles.html",
     rel: "",
     main,
@@ -430,11 +430,11 @@ function listingPageHtml(articles) {
 function articlePageHtml(a) {
   const tags = a.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
   const main = `    <section class="section article-hero">
-      <div class="container reveal">
-        <a class="article-back" href="../articles.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 文章筆記</a>
+      <div class="container">
+        <a class="article-back" href="../articles.html">${icon("arrow-left")} 文章筆記</a>
         <h1 class="article-title">${escapeHtml(a.title)}</h1>
         <div class="article-meta">
-          <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${escapeHtml(a.date)}</span>
+          <span>${icon("calendar")} ${escapeHtml(a.date)}</span>
           ${tags ? `<span class="tag-list">${tags}</span>` : ""}
         </div>
       </div>
@@ -446,7 +446,7 @@ function articlePageHtml(a) {
 ${a.html}
         </article>
         <div class="btn-row btn-row--center">
-          <a class="btn btn--ghost" href="../articles.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 回文章列表</a>
+          <a class="btn btn--ghost" href="../articles.html">${icon("arrow-left")} 回文章列表</a>
         </div>
       </div>
     </section>`;

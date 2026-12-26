@@ -1,85 +1,74 @@
 <!DOCTYPE html>
-<!-- shell:064a096488 -->
+<!-- shell:e139f45ec1 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume · Sam Hung</title>
+  <title>履歷 · Sam Hung</title>
   <meta name="description" content="洪紹鈞（Sam Hung）的履歷：AI 與軟體工程能力、專案經驗、教育背景與聯絡方式。" />
   <link rel="canonical" href="https://samhung1205.github.io/sam-portfolio/resume.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sam Hung" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="Resume · Sam Hung" />
+  <meta property="og:title" content="履歷 · Sam Hung" />
   <meta property="og:description" content="洪紹鈞（Sam Hung）的履歷：AI 與軟體工程能力、專案經驗、教育背景與聯絡方式。" />
   <meta property="og:url" content="https://samhung1205.github.io/sam-portfolio/resume.html" />
+  <meta property="og:image" content="https://samhung1205.github.io/sam-portfolio/assets/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="你好，我是洪紹鈞。我把複雜的資料和 AI，做成看得懂、查得到依據的工具。" />
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Resume · Sam Hung" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="履歷 · Sam Hung" />
   <meta name="twitter:description" content="洪紹鈞（Sam Hung）的履歷：AI 與軟體工程能力、專案經驗、教育背景與聯絡方式。" />
+  <meta name="twitter:image" content="https://samhung1205.github.io/sam-portfolio/assets/images/share.jpg" />
 
-  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=750d57212a" />
-  <!-- JS 失敗時內容仍須可見（design-system/MASTER.md §16）：.reveal /
-       .fade-in 預設 opacity:0，只有 initReveal() 的 IntersectionObserver
-       會補上 is-visible。沒有 JS 就永遠是 0，此處強制蓋回可見。 -->
-  <noscript><style>.reveal,.fade-in{opacity:1 !important;transform:none !important;}</style></noscript>
+  <link rel="stylesheet" href="css/style.css?v=69087289e5" />
 </head>
 <body>
   <!-- ===== Navigation ===== -->
+  <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="nav">
     <div class="container nav__inner">
-      <a class="nav__brand" href="index.html" aria-label="Back to homepage">
-        <img class="nav__logo" src="assets/images/logo.png" alt="Sam logo" />
-        <span class="nav__brand-text">
-          <strong>Sam Hung</strong>
-          <small>AI Agent Engineer</small>
-        </span>
+      <a class="nav__brand" href="index.html" aria-label="Sam Hung，回到首頁">
+        <img class="nav__logo" src="assets/images/logo.webp" alt="" width="116" height="156" />
+        <span class="nav__brand-text">Sam Hung</span>
       </a>
-      <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
-      <nav aria-label="Primary navigation">
+      <nav aria-label="主選單">
         <ul class="nav__menu" id="site-menu">
-          <li><a class="nav__link" href="index.html">Home</a></li>
-          <li><a class="nav__link" href="about.html">About</a></li>
-          <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="research.html">Research</a></li>
-          <li><a class="nav__link" href="articles.html">Articles</a></li>
-          <li><a class="nav__link" href="resume.html">Resume</a></li>
+          <li><a class="nav__link" href="services.html">服務</a></li>
+          <li><a class="nav__link" href="projects.html">作品</a></li>
+          <li><a class="nav__link" href="about.html">關於</a></li>
+          <li><a class="nav__link" href="index.html#contact">聯絡</a></li>
         </ul>
-        <a class="nav__cta" href="resume.html#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ===== Positioning + Primary actions ===== -->
     <section class="section page-hero page-hero--resume">
-      <div class="container reveal">
-        <span class="section-eyebrow">Resume</span>
+      <div class="container">
         <h1>洪紹鈞 · Sam Hung</h1>
         <p class="page-intro resume-summary">
-          應用數學背景的軟體與 AI 工程師。目前的主力是把研究階段的原型
-          變成能維護的系統——包含將一支耦合的 PySide6 桌面程式重構成
-          桌面與 Web 共用同一組 FastAPI 後端的偵測平台。
-          偏好先把邊界與資料流理清楚，再談功能。
+          應用數學背景，目前的主力是把研究階段的原型變成能維護的系統——包含將一支耦合的 PySide6 桌面程式重構成桌面與 Web 共用同一組 FastAPI 後端的偵測平台。偏好先把邊界與資料流理清楚，再談功能。
         </p>
         <ul class="resume-facts">
-          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Taiwan</li>
-          <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 數學建模與科學計算碩士班在學 · 論文已完成</li>
-          <li><i class="fa-solid fa-trophy" aria-hidden="true"></i> TSMC IT CareerHack 冠軍</li>
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 開放工作機會</li>
+          <li><svg class="icon" aria-hidden="true" width="0.75em" height="1em" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z" /></svg> Taiwan</li>
+          <li><svg class="icon" aria-hidden="true" width="1.25em" height="1em" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z" /></svg> 數學建模與科學計算碩士班在學 · 論文已完成</li>
+          <li><svg class="icon" aria-hidden="true" width="1.125em" height="1em" viewBox="0 0 576 512"><path d="M400 0H176c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8H24C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9H192c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H357.9C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24H446.4c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112h84.4c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6h84.4c-5.1 66.3-31.1 111.2-63 142.3z" /></svg> TSMC IT CareerHack 冠軍</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn--primary" href="assets/files/resume.pdf?v=206e4f5523" download>
-            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> 下載 PDF 履歷
+            <svg class="icon" aria-hidden="true" width="0.75em" height="1em" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM216 232V334.1l31-31c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-72 72c-9.4 9.4-24.6 9.4-33.9 0l-72-72c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l31 31V232c0-13.3 10.7-24 24-24s24 10.7 24 24z" /></svg> 下載 PDF 履歷
           </a>
           <a class="btn btn--ghost" href="#contact">
-            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> 聯絡方式
+            <svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 512 512"><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z" /></svg> 聯絡方式
           </a>
         </div>
       </div>
@@ -89,69 +78,124 @@
     <section class="section section--alt">
       <div class="container">
         <header class="section-header reveal">
-          <span class="section-eyebrow">Skills</span>
           <h2>技術能力</h2>
-          <p>每一組都附上實際用在哪個專案，可以直接到 Projects 對照原始碼。</p>
+          <p>每一組都附上實際用在哪個專案，可以直接到作品頁對照原始碼。</p>
         </header>
-        <div class="skill-groups" data-render="skills-groups"><!-- JS 渲染 --></div>
+        <div class="skill-groups" data-render="skills-groups">
+          <section class="skill-group reveal">
+            <h3 class="skill-group__title"><svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 512 512"><path d="M184 0c30.9 0 56 25.1 56 56V456c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.6 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56V56c0-30.9 25.1-56 56-56z" /></svg> AI 與電腦視覺</h3>
+            <p class="skill-group__items">Python · PyTorch · Ultralytics YOLO · OpenCV · LangGraph · Agent tool calling</p>
+            <p class="skill-group__evidence">實際用於：Yolo-System 的偵測服務與 agent 層、SDDE 的標註與資料品質流程</p>
+          </section>
+          <section class="skill-group reveal">
+            <h3 class="skill-group__title"><svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 512 512"><path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4h54.1l109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109V104c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7H352c-8.8 0-16-7.2-16-16V102.6c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z" /></svg> 軟體與系統</h3>
+            <p class="skill-group__items">FastAPI · SQLAlchemy / Alembic · MySQL / SQLite · React · TypeScript · PySide6 / PyQt6 · Git</p>
+            <p class="skill-group__evidence">實際用於：Yolo-System 的雙軌平台（後端、Web、桌面）、順路、本站的靜態建置流程</p>
+          </section>
+          <section class="skill-group reveal">
+            <h3 class="skill-group__title"><svg class="icon" aria-hidden="true" width="1.125em" height="1em" viewBox="0 0 576 512"><path d="M282.6 78.1c8-27.3 33-46.1 61.4-46.1H544c17.7 0 32 14.3 32 32s-14.3 32-32 32H344L238.7 457c-3.6 12.3-14.1 21.2-26.8 22.8s-25.1-4.6-31.5-15.6L77.6 288H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H77.6c22.8 0 43.8 12.1 55.3 31.8l65.2 111.8L282.6 78.1zM393.4 233.4c12.5-12.5 32.8-12.5 45.3 0L480 274.7l41.4-41.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3L525.3 320l41.4 41.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L480 365.3l-41.4 41.4c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L434.7 320l-41.4-41.4c-12.5-12.5-12.5-32.8 0-45.3z" /></svg> 統計與資料</h3>
+            <p class="skill-group__items">實驗設計 · 統計建模 · 最佳化 · 資料分析 · SQL · R</p>
+            <p class="skill-group__evidence">實際用於：順路以 PageRank 建構的可解釋推薦模型、數學系與碩士課程的統計訓練</p>
+          </section>
+        </div>
       </div>
     </section>
 
     <!-- ===== Experience ===== -->
     <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Experience</span>
-          <h2>經驗</h2>
-        </header>
-        <div class="timeline" data-render="resume-experience"><!-- JS 渲染 --></div>
+      <div class="container split split--aside">
+        <h2 class="reveal">經驗</h2>
+        <div>
+        <div class="timeline" data-render="resume-experience">
+          <div class="timeline__item reveal">
+            <div class="timeline__date">2026 – Present</div>
+            <h3 class="timeline__title">AI / 軟體工程（自主專案）</h3>
+            <div class="timeline__org">獨立開發</div>
+            <p>把一支 UI、業務邏輯與 SQL 耦合在同一層的 PySide6 桌面程式，重構成桌面版與 React Web 共用同一組 FastAPI 後端的偵測平台，過程中修掉明文密碼、硬編碼金鑰與字串拼接 SQL；另建一套 PyQt6 資料工程工作台，處理標註、YOLO 格式匯入匯出與資料集品質檢查。</p>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date">09/2024 – 08/2026</div>
+            <h3 class="timeline__title">微積分課程教學助理</h3>
+            <div class="timeline__org">國立陽明交通大學（NYCU）</div>
+            <p>協助微積分課程教學與課務管理，開發 AI Agent 輔助學生報名與課務流程；獲 114 學年度優良教學助理獎。</p>
+          </div>
+        </div>
 
         <div class="btn-row reveal">
           <a class="btn btn--ghost" href="case-studies/yolo-system.html">
-            YOLO System 案例研究 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            YOLO System 案例研究 <svg class="icon" aria-hidden="true" width="0.875em" height="1em" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" /></svg>
           </a>
           <a class="btn btn--ghost" href="projects.html">
-            所有專案 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            全部作品 <svg class="icon" aria-hidden="true" width="0.875em" height="1em" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" /></svg>
           </a>
+        </div>
         </div>
       </div>
     </section>
 
     <!-- ===== Education ===== -->
     <section class="section section--alt">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Education</span>
-          <h2>教育背景</h2>
-        </header>
-        <div class="timeline" data-render="resume-education"><!-- JS 渲染 --></div>
+      <div class="container split split--aside">
+        <h2 class="reveal">教育背景</h2>
+        <div>
+        <div class="timeline" data-render="resume-education">
+          <div class="timeline__item reveal">
+            <div class="timeline__date">09/2024 – Present</div>
+            <h3 class="timeline__title">數學建模與科學計算碩士班（在學）</h3>
+            <div class="timeline__org">國立陽明交通大學（NYCU）· 數科所</div>
+            <p>預計於 2027 年 3–4 月畢業。研究方向為科學計算與影像辨識；碩士論文已於 2026 年 9 月完成，研究跨域港口與機場目標偵測、資料增強與 GUI 研究支援；摘要與完整 PDF 見研究頁。</p>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date">09/2020 – 06/2024</div>
+            <h3 class="timeline__title">數學學士</h3>
+            <div class="timeline__org">國立臺灣師範大學（NTNU）· 數學系</div>
+            <p>與目前工作最相關的訓練：機率統計、最佳化、數值方法。</p>
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
     <!-- ===== Awards ===== -->
     <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Awards</span>
-          <h2>獲獎</h2>
-        </header>
-        <div class="timeline" data-render="resume-awards"><!-- JS 渲染 --></div>
+      <div class="container split split--aside" id="awards">
+        <h2 class="reveal">獲獎</h2>
+        <div>
+        <div class="timeline" data-render="resume-awards">
+          <div class="timeline__item reveal">
+            <div class="timeline__date">2026</div>
+            <h3 class="timeline__title">TSMC IT CareerHack 冠軍</h3>
+            <div class="timeline__org">台積電</div>
+            <p>團隊以 AI 輔助 legacy code 重構與驗證流程，包含 C→Rust 遷移與 MVC 架構解耦。個人負責 AI Agent 提示詞的調校、優化與測試。</p>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date">114 學年度</div>
+            <h3 class="timeline__title">優良教學助理獎</h3>
+            <div class="timeline__org">國立陽明交通大學（NYCU）</div>
+            <p>於微積分課程教學助理任職期間獲獎。</p>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date">2022</div>
+            <h3 class="timeline__title">最佳研究獎</h3>
+            <div class="timeline__org">2022 Applied Mathematics Conference</div>
+            <p>臺北捷運人流分析專題，負責數學建模、Python 實作與結果解讀。</p>
+          </div>
+        </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section class="section section--alt" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="reveal">
-            <span class="section-eyebrow">Contact</span>
-            <h2>聯絡我</h2>
-            <p>
-              合作邀約、面試機會或技術討論都歡迎。Email 回覆最快；
-              專案細節也可以直接到 GitHub 的對應 repo 留言。
-            </p>
-          </div>
-          <ul class="contact-list reveal" data-render="contact-list"><!-- JS 渲染 --></ul>
+    <!-- ===== 聯絡 ===== -->
+    <section class="section section--ink section--compact" id="contact">
+      <div class="container cta-band">
+        <div>
+          <h2>聯絡我</h2>
+          <p>合作邀約、面試機會或技術討論都歡迎。Email 回覆最快；專案細節也可以直接到 GitHub 的對應 repo 留言。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">寫信給我</a>
+          <a class="btn btn--ghost" href="https://github.com/samhung1205" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/sam-hung05" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -160,12 +204,19 @@
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div>© <span data-render="footer-year"></span> Sam Hung · AI Agent Engineer</div>
-      <ul class="footer__social" data-render="footer-social"></ul>
+      <div>© <span data-render="footer-year">2026</span> 洪紹鈞 Sam Hung</div>
+      <nav class="footer__links" aria-label="其他頁面">
+        <a href="research.html">研究</a>
+        <a href="resume.html">履歷</a>
+      </nav>
+      <ul class="footer__social">
+        <li><a href="https://github.com/samhung1205" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="0.96875em" height="1em" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" /></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/sam-hung05" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="0.875em" height="1em" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" /></svg></a></li>
+        <li><a href="mailto:shaojun5861@gmail.com" aria-label="寫信給我"><svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" /></svg></a></li>
+      </ul>
     </div>
   </footer>
 
-  <script src="js/data.js?v=750d57212a"></script>
-  <script src="js/main.js?v=750d57212a"></script>
+  <script src="js/main.js?v=69087289e5"></script>
 </body>
 </html>

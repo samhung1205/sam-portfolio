@@ -89,7 +89,7 @@
   color: var(--color-text-dim);
   font-size: var(--fs-sm);
 }
-.article-meta i { color: var(--color-primary); margin-right: 6px; }
+.article-meta .icon { color: var(--color-primary); margin-right: 6px; }
 .article-meta .tag-list { margin-top: 0; }
 
 /* 內文排版

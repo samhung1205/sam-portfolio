@@ -1,88 +1,73 @@
 <!DOCTYPE html>
-<!-- shell:064a096488 -->
+<!-- shell:e139f45ec1 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About · Sam Hung</title>
-  <meta name="description" content="從應用數學走到軟體與 AI 工程：我怎麼看問題、怎麼決定邊界，以及目前的方向。" />
+  <title>關於 · Sam Hung</title>
+  <meta name="description" content="我是洪紹鈞，讀應用數學，也寫程式。這一頁說我的做事方式，以及學經歷與獎項。" />
   <link rel="canonical" href="https://samhung1205.github.io/sam-portfolio/about.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sam Hung" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="About · Sam Hung" />
-  <meta property="og:description" content="從應用數學走到軟體與 AI 工程：我怎麼看問題、怎麼決定邊界，以及目前的方向。" />
+  <meta property="og:title" content="關於 · Sam Hung" />
+  <meta property="og:description" content="我是洪紹鈞，讀應用數學，也寫程式。這一頁說我的做事方式，以及學經歷與獎項。" />
   <meta property="og:url" content="https://samhung1205.github.io/sam-portfolio/about.html" />
+  <meta property="og:image" content="https://samhung1205.github.io/sam-portfolio/assets/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="你好，我是洪紹鈞。我把複雜的資料和 AI，做成看得懂、查得到依據的工具。" />
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="About · Sam Hung" />
-  <meta name="twitter:description" content="從應用數學走到軟體與 AI 工程：我怎麼看問題、怎麼決定邊界，以及目前的方向。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="關於 · Sam Hung" />
+  <meta name="twitter:description" content="我是洪紹鈞，讀應用數學，也寫程式。這一頁說我的做事方式，以及學經歷與獎項。" />
+  <meta name="twitter:image" content="https://samhung1205.github.io/sam-portfolio/assets/images/share.jpg" />
 
-  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=750d57212a" />
-  <!-- JS 失敗時內容仍須可見（design-system/MASTER.md §16）：.reveal /
-       .fade-in 預設 opacity:0，只有 initReveal() 的 IntersectionObserver
-       會補上 is-visible。沒有 JS 就永遠是 0，此處強制蓋回可見。 -->
-  <noscript><style>.reveal,.fade-in{opacity:1 !important;transform:none !important;}</style></noscript>
+  <link rel="stylesheet" href="css/style.css?v=69087289e5" />
 </head>
 <body>
   <!-- ===== Navigation ===== -->
+  <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="nav">
     <div class="container nav__inner">
-      <a class="nav__brand" href="index.html" aria-label="Back to homepage">
-        <img class="nav__logo" src="assets/images/logo.png" alt="Sam logo" />
-        <span class="nav__brand-text">
-          <strong>Sam Hung</strong>
-          <small>AI Agent Engineer</small>
-        </span>
+      <a class="nav__brand" href="index.html" aria-label="Sam Hung，回到首頁">
+        <img class="nav__logo" src="assets/images/logo.webp" alt="" width="116" height="156" />
+        <span class="nav__brand-text">Sam Hung</span>
       </a>
-      <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-controls="site-menu" aria-expanded="false"><span></span></button>
-      <nav aria-label="Primary navigation">
+      <nav aria-label="主選單">
         <ul class="nav__menu" id="site-menu">
-          <li><a class="nav__link" href="index.html">Home</a></li>
-          <li><a class="nav__link" href="about.html">About</a></li>
-          <li><a class="nav__link" href="projects.html">Projects</a></li>
-          <li><a class="nav__link" href="research.html">Research</a></li>
-          <li><a class="nav__link" href="articles.html">Articles</a></li>
-          <li><a class="nav__link" href="resume.html">Resume</a></li>
+          <li><a class="nav__link" href="services.html">服務</a></li>
+          <li><a class="nav__link" href="projects.html">作品</a></li>
+          <li><a class="nav__link" href="about.html">關於</a></li>
+          <li><a class="nav__link" href="index.html#contact">聯絡</a></li>
         </ul>
-        <a class="nav__cta" href="resume.html#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- ===== Header ===== -->
+  <main id="main">
+    <!-- ===== 頁首 ===== -->
     <section class="section about-hero page-hero page-hero--about">
       <div class="container about-hero__grid">
-        <div class="fade-in">
-          <span class="section-eyebrow">About</span>
+        <div>
           <h1>關於我</h1>
-          <p class="page-intro about-lede">
-            我是洪紹鈞，應用數學背景，現在做軟體與 AI 工程。
-            這一頁講的是我怎麼看問題、怎麼決定系統的邊界，
-            以及為什麼我最後總是先處理「誰可以碰什麼」再處理功能。
-          </p>
-          <p class="about-pointer">
-            學經歷與技能清單在 <a href="resume.html">Resume</a>；
-            實際做出來的東西在 <a href="projects.html">Projects</a>。
-          </p>
+          <p class="page-intro about-lede">我是洪紹鈞，讀應用數學，也寫程式。大學在臺師大數學系，現在是陽明交大數學建模與科學計算的碩士生。</p>
+          <p class="about-lede">應用數學給我的是一個習慣：動手之前，先把問題講清楚。做網站、分析資料、檢查 AI 的回答，我都從這裡開始。</p>
         </div>
-
-        <aside class="profile-snapshot fade-in" aria-labelledby="profile-snapshot-title">
+        <aside class="profile-snapshot" aria-labelledby="profile-snapshot-title">
           <header class="profile-snapshot__header">
-            <span class="section-eyebrow">At a Glance</span>
+            <p>At a Glance</p>
             <h2 id="profile-snapshot-title">專業概覽</h2>
           </header>
           <dl class="profile-snapshot__list">
             <div class="profile-snapshot__row">
               <dt>Role</dt>
-              <dd>Software / AI Engineer</dd>
+              <dd>Research and software development</dd>
             </div>
             <div class="profile-snapshot__row">
               <dt>Foundation</dt>
@@ -90,103 +75,113 @@
             </div>
             <div class="profile-snapshot__row">
               <dt>Builds</dt>
-              <dd>AI systems · Computer vision · Data tools</dd>
+              <dd><span>AI systems ·</span> <span>Computer vision ·</span> <span>Data tools</span></dd>
             </div>
             <div class="profile-snapshot__row">
               <dt>Approach</dt>
-              <dd>Clear boundaries · Verifiable results · Maintainable systems</dd>
+              <dd><span>Clear boundaries ·</span> <span>Verifiable results ·</span> <span>Maintainable systems</span></dd>
             </div>
             <div class="profile-snapshot__row">
               <dt>Current</dt>
-              <dd>Master’s thesis <span class="profile-snapshot__state">Completed · Sep 2026</span></dd>
+              <dd><span>Master’s thesis</span> <span class="profile-snapshot__state">Completed · Sep 2026</span></dd>
             </div>
           </dl>
         </aside>
       </div>
     </section>
 
-    <!-- ===== Math -> Engineering -> AI ===== -->
+    <!-- ===== 做事方式 ===== -->
     <section class="section section--alt">
       <div class="container">
-        <div class="about-prose reveal">
-          <span class="section-eyebrow">Background</span>
-          <h2>從數學到工程，中間那一段</h2>
-          <p>
-            應用數學訓練給我的不是公式，是一套把混亂問題講清楚的習慣：
-            先問「要衡量什麼」，再問「用什麼結構表達它」，最後才問「怎麼算」。
-            機率統計、最佳化與數值方法都在做同一件事——在資訊不完整的情況下做出可辯護的決定。
-          </p>
-          <p>
-            寫程式之後我才發現，這套習慣最值錢的地方不在建模，而在系統設計。
-            大部分難以維護的系統並不是演算法錯了，而是沒有人講清楚哪一層可以做什麼決定。
-            捷運人流的 PageRank 模型後來變成 MetroPulse 的推薦引擎，
-            靠的也不是模型多複雜，而是把「熱門度、連結強度、偏好、成本」拆成四個能各自檢查的分數。
-          </p>
-          <p>
-            現在做 AI 工程，我的判斷標準沒有變：模型能不能用，取決於它周圍的系統
-            有沒有把權限、資料流與失敗情況定義清楚。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== How I work ===== -->
-    <section class="section">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">How I Work</span>
-          <h2>三個我實際會做的決定</h2>
-          <p class="about-note">以下每一項都能在 <a href="case-studies/yolo-system.html">YOLO System 案例研究</a>裡找到對應的實作。</p>
+        <header class="section-header">
+          <h2>我的做事方式</h2>
+          <p>不管做網站、工具還是研究，我都照這三個步驟走。</p>
         </header>
-
-        <div class="principles">
-          <article class="principle reveal">
-            <h3>先立邊界，再談功能</h3>
-            <p>
-              重構 YOLO System 時，我沒有從「加什麼功能」開始，而是先把資料庫、模型與外部 API
-              的存取權從 UI 手上拿走。邊界立好之後，加一個 Web 前端就從「重寫一次」變成純前端工作。
-            </p>
+        <div class="work-grid work-grid--three">
+          <article class="card project-card project-card--small is-linked reveal">
+            <div class="card__thumb card__thumb--image"><img src="assets/images/previews/Shunlu.webp" width="1374" height="793" alt="順路的畫面，選出發站和時段後，在路線圖上標出三個推薦站" loading="lazy" decoding="async" /></div>
+            <div class="card__body">
+              <p class="card__kind">以順路為例</p>
+              <h3 class="card__title">先把問題講清楚</h3>
+              <p class="card__summary">「下一站去哪」先拆成要衡量什麼、用什麼結構表達、怎麼算，再開始寫程式。</p>
+              <div class="card__footer">
+                <a class="card__case-cta" href="https://metro-go.pages.dev/study" target="_blank" rel="noopener">看順路的算法<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+              </div>
+            </div>
           </article>
-          <article class="principle reveal">
-            <h3>讓錯誤設定當場失敗</h3>
-            <p>
-              把密鑰搬到環境變數不難，難的是確保沒有人忘記設。所以後端啟動時會檢查
-              <code>SECRET_KEY</code> 是否仍是預設值：開發環境印警告，production 直接拒絕啟動。
-              寫在文件裡提醒自己，不如讓程式替我擋下來。
-            </p>
+          <article class="card project-card project-card--small is-linked reveal">
+            <div class="card__thumb card__thumb--image"><img src="assets/images/previews/YoloSystem.webp" width="888" height="500" alt="YOLO System 的偵測結果，空拍港口影像上框出船艦、飛機和車輛" loading="lazy" decoding="async" /></div>
+            <div class="card__body">
+              <p class="card__kind">以 YOLO System 為例</p>
+              <h3 class="card__title">先定好界線</h3>
+              <p class="card__summary">畫面不能直接碰資料庫和模型，AI 只能讀資料。它講錯話，也不會弄壞資料。</p>
+              <div class="card__footer">
+                <a class="card__case-cta" href="case-studies/yolo-system.html">看案例研究<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+              </div>
+            </div>
           </article>
-          <article class="principle reveal">
-            <h3>先想清楚最壞情況能壞到哪</h3>
-            <p>
-              Agent 層的工具全部唯讀、不提供任何寫入操作，非 admin 強制只能查自己的資料。
-              這樣「agent 講錯話」的最壞結果就止於一段錯誤的文字，而不是資料損毀。
-            </p>
+          <article class="card project-card project-card--small is-linked reveal">
+            <div class="card__thumb card__thumb--image"><img src="assets/images/previews/Harbor.webp" width="1200" height="848" alt="港口空拍影像，船艦、車輛與飛機都被綠色方框標註出來" style="object-position: center 55%" loading="lazy" decoding="async" /></div>
+            <div class="card__body">
+              <p class="card__kind">以碩士論文為例</p>
+              <h3 class="card__title">結果附上依據</h3>
+              <p class="card__summary">除了寫出進步多少，也寫明哪些結果還不能下定論。</p>
+              <div class="card__footer">
+                <a class="card__case-cta" href="research.html#thesis-overview">看研究摘要<svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8H14M9 3L14 8L9 13" /></svg></a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Direction ===== -->
-    <section class="section section--alt">
-      <div class="container">
-        <div class="about-prose reveal">
-          <span class="section-eyebrow">Direction</span>
-          <h2>目前的方向</h2>
-          <p>
-            短期想做的是把 agent 從「能回答」推到「能被驗證」。
-            YOLO System 的 agent 層已經有一套 component eval，用手寫案例檢查回答有沒有捏造
-            不存在的類別或信心度數值；我想把這件事做得更系統化，而不是靠人工抽查。
-          </p>
-          <p>
-            中期目標是軟體工程師或 AI 工程師的職位——尤其是需要同時處理模型與系統邊界的那種。
-            我也持續把 AI 工作流程做成個人使用的工具，處理第三方資料同步、重試、權限與用量管理，
-            並建立自動化檢查。各專案的完成與部署階段不同；YOLO System 核心功能已完成，
-            持續維護與優化，目前尚未部署公開網站。
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="projects.html">看實際做了什麼</a>
-            <a class="btn btn--ghost" href="research.html">研究方向</a>
-          </div>
+    <!-- ===== 學經歷 ===== -->
+    <section class="section">
+      <div class="container split split--even">
+        <div>
+          <h2>學經歷與獎項</h2>
+          <p>這裡只列重點。技術能力、專案經驗和 PDF 都在履歷頁。</p>
+          <div class="btn-row"><a class="btn btn--ghost" href="resume.html">看完整履歷</a></div>
+        </div>
+        <ul class="timeline">
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2024 – 至今</div>
+            <h3 class="timeline__title">陽明交通大學碩士班</h3>
+            <div class="timeline__org">數學建模與科學計算，預計 2027 年 3 到 4 月畢業</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2024 – 2026</div>
+            <h3 class="timeline__title">微積分課程教學助理</h3>
+            <div class="timeline__org">陽明交通大學，獲 114 學年度優良教學助理獎</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2026</div>
+            <h3 class="timeline__title">台積電 IT CareerHack 冠軍</h3>
+            <div class="timeline__org">團隊參賽，我負責 AI Agent 提示詞的調校和測試</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2022</div>
+            <h3 class="timeline__title">Applied Mathematics Conference 最佳研究獎</h3>
+            <div class="timeline__org">臺北捷運人流分析</div>
+          </li>
+          <li class="timeline__item reveal">
+            <div class="timeline__date">2020 – 2024</div>
+            <h3 class="timeline__title">臺灣師範大學數學系</h3>
+            <div class="timeline__org">學士</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 聯絡 ===== -->
+    <section class="section section--ink section--compact">
+      <div class="container cta-band">
+        <div>
+          <h2>想聊聊？</h2>
+          <p>合作、工作機會、課業或作品的問題，都可以寫信給我。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:shaojun5861@gmail.com">寫信給我</a>
         </div>
       </div>
     </section>
@@ -195,12 +190,19 @@
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div>© <span data-render="footer-year"></span> Sam Hung · AI Agent Engineer</div>
-      <ul class="footer__social" data-render="footer-social"></ul>
+      <div>© <span data-render="footer-year">2026</span> 洪紹鈞 Sam Hung</div>
+      <nav class="footer__links" aria-label="其他頁面">
+        <a href="research.html">研究</a>
+        <a href="resume.html">履歷</a>
+      </nav>
+      <ul class="footer__social">
+        <li><a href="https://github.com/samhung1205" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="0.96875em" height="1em" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" /></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/sam-hung05" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="0.875em" height="1em" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" /></svg></a></li>
+        <li><a href="mailto:shaojun5861@gmail.com" aria-label="寫信給我"><svg class="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" /></svg></a></li>
+      </ul>
     </div>
   </footer>
 
-  <script src="js/data.js?v=750d57212a"></script>
-  <script src="js/main.js?v=750d57212a"></script>
+  <script src="js/main.js?v=69087289e5"></script>
 </body>
 </html>
