@@ -1571,7 +1571,6 @@ a:focus-visible > .arrow { transform: translateX(4px); }
 .service-row .lede { margin: 0; color: var(--color-text); }
 .service-row__figure { box-shadow: var(--shadow-md); }
 .service-row__figure.card__thumb--image img { aspect-ratio: auto; }
-.service-row__figure--ink { background: var(--color-ink); padding: clamp(1rem, 3vw, 2rem); }
 .service-row__proof { margin: 0; font-size: 0.9375rem; }
 .service-row__proof a { font-weight: 600; }
 .line-list { margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: 0.9375rem; }
@@ -1587,6 +1586,61 @@ a:focus-visible > .arrow { transform: translateX(4px); }
 .tangent text { font-family: var(--font-sans); font-size: 18px; fill: var(--color-on-ink); }
 .tangent .tangent__accent { fill: var(--color-on-ink-accent); }
 .tangent .tangent__axis-label { fill: var(--color-on-ink-muted); }
+
+/* 家教：圖和教學背景同一張深色卡片。 */
+.tutor-card {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-ink);
+  color: var(--color-on-ink-muted);
+  box-shadow: var(--shadow-md);
+}
+.tutor-card .tangent {
+  max-height: 260px;
+  margin: var(--space-4) 0 var(--space-3);
+  padding: 0 var(--space-3);
+}
+.tutor-card__body {
+  padding: var(--space-5) clamp(1.25rem, 2.4vw, 1.75rem);
+  border-top: 1px solid var(--color-ink-border);
+}
+.tutor-card h3 { margin: 0 0 var(--space-2); font-size: 1.25rem; color: var(--color-on-ink); }
+.tutor-card__list { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.tutor-card__list li { padding: var(--space-3) 0; word-break: keep-all; }
+.tutor-card__list li + li { border-top: 1px solid var(--color-ink-border); }
+.tutor-card__list li:last-child { padding-bottom: 0; }
+.tutor-card__list b { display: block; font-size: 1.0625rem; font-weight: 600; color: var(--color-on-ink); }
+.tutor-card__list li:first-child b { color: var(--color-on-ink-accent); }
+
+/* 合作方式：接案與家教各一張卡片，欄位順序相同。 */
+.term-grid { display: grid; gap: var(--space-5); }
+@media (min-width: 768px) {
+  .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.term-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid rgb(var(--c-text-rgb) / 0.10);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+.term-card h3 { margin: 0; font-size: 1.375rem; }
+.term-card > p { margin: var(--space-1) 0 var(--space-4); font-size: 0.9375rem; color: var(--color-text-muted); }
+.term-card dl { margin: 0 0 var(--space-5); }
+.term-card dl > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+.term-card dt { font-size: 0.9375rem; font-weight: 600; color: var(--color-primary); }
+.term-card dd { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.term-card small { display: block; text-wrap: balance; font-size: 0.9375rem; font-weight: 400; color: var(--color-text-muted); }
+.term-card .btn { margin-top: auto; align-self: flex-start; }
 
 
 

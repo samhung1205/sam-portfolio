@@ -253,6 +253,7 @@ Unchanged from the legacy system — this part was already sound.
 
 - **Work and Research** are two tabs of one page family and share `.page-hero--works`: same height at every width, tabs pinned to the bottom, `research_bg.webp` on the right only (hidden at ≤720px). The height is `--works-hero-h`, taken from Research, the longer text. Re-measure both pages after changing either text.
 - **Services** has four cards (`.service-jump`, icon directly above title, no arrow) that jump to each section: 4 in a row from 1024px, 2×2 with descriptions from 640px, 2×2 with title only on phones.
+- **Tutoring** puts the tangent drawing and the teaching background in one ink card (`.tutor-card`); the award comes first in the accent colour. **Terms** are two equal cards (`.term-card`: freelance, tutoring) with the same rows — cost, time, what to write — and one mail button each; one column below 768px.
 - **Long lists and prose** on Resume and Research use `.split--aside`: heading on the left, content on the right from 900px, stacked below that.
 - Checked at 24 sizes from 320×480 to 2560×1440 on 2026-12-26: 0px difference.
 
