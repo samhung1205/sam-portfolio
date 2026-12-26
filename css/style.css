@@ -279,7 +279,7 @@ p { margin: 0 0 var(--space-4); color: var(--color-text-muted); text-wrap: prett
   min-height: var(--works-hero-h);
 }
 .page-hero--works::before {
-  opacity: 0.60;
+  opacity: 0.80;
   -webkit-mask-image: linear-gradient(90deg,
     transparent 0%,
     transparent 38%,
@@ -635,8 +635,7 @@ p { margin: 0 0 var(--space-4); color: var(--color-text-muted); text-wrap: prett
 
 /* 關於頁的專業概覽（原站的 profile-snapshot 表格）。 */
 .profile-snapshot {
-  width: min(100%, 480px);
-  justify-self: end;
+  position: relative;
   padding: clamp(var(--space-5), 4vw, var(--space-7));
   border-radius: var(--radius-xl);
   border: 1px solid rgb(var(--c-text-rgb) / 0.10);
@@ -699,12 +698,26 @@ p { margin: 0 0 var(--space-4); color: var(--color-text-muted); text-wrap: prett
   align-items: center;
 }
 
+/* 一條細線從頁面左緣接到表格，角度與首頁人像的線條相同；手機不顯示。 */
+.about-hero__card { position: relative; width: min(100%, 480px); justify-self: end; }
+.about-hero__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  overflow: visible;
+}
+.about-hero__line path { fill: none; stroke: var(--color-line); stroke-width: 3; stroke-linejoin: round; }
+.about-hero__line circle { fill: var(--color-primary); }
+
 @media (max-width: 1100px) {
   .about-hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
   .about-hero__grid { grid-template-columns: minmax(0, 1fr); }
-  .profile-snapshot { justify-self: stretch; width: 100%; }
+  .about-hero__card { justify-self: stretch; width: 100%; }
+  .about-hero__line { display: none; }
 }
 
 /* About / Research 的敘述區塊：閱讀寬度受控，不用卡片包裝散文 */
@@ -1736,7 +1749,7 @@ a:focus-visible > .arrow { transform: translateX(4px); }
   }
 
   .page-hero--works::before {
-    opacity: 0.28;
+    opacity: 0.40;
   }
 }
 

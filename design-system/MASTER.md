@@ -46,7 +46,7 @@ This is a boundary, not an engineering plan — see §19 for the specific files 
 - No blue → indigo → cyan (or purple) gradient system.
 - No neon accents, no glow-heavy surfaces (`box-shadow` blur used for depth is fine; blur used to simulate light-emission is not).
 - No glassmorphism as a dominant treatment (the portrait badge's `backdrop-filter` is a narrow, justified exception — see §10 — not a precedent).
-- No decorative neural-network / circuit-board / particle motifs. **Exception:** the logo's own line-and-node shape, used once beside the hero portrait (§8.1) and in the four service icons. Do not repeat it elsewhere.
+- No decorative neural-network / circuit-board / particle motifs. **Exception:** the logo's own line-and-node shape, used beside the hero portrait (§8.1), as one thin line in the About header, and in the four service icons. Do not repeat it elsewhere.
 - No English eyebrow labels, technology tag rows, status badges or job titles in the page copy.
 - No warm-paper / cream editorial palette (this was evaluated and explicitly rejected during design-direction exploration).
 - No card-everything layout, no excessive pill badges, no fake-terminal decoration.
@@ -240,7 +240,7 @@ Unchanged from the legacy system — this part was already sound.
 
 - Drawn as one SVG on a 520×640 grid; the photo is an `<img>` clipped with `clip-path: url(#portrait-clip)`, so alt text, `srcset` and lazy decoding still work.
 - Change the shape in `_src/pages/index.html` (frame path and `#portrait-clip` must match), sizes in `.portrait*` in `css/style.css`.
-- The About page has no photo. It shows the original "At a Glance" table (`.profile-snapshot`); separators stay at the end of a line when items wrap. The angled frame is for the hero and share image only.
+- The About page has no photo. It shows the original "At a Glance" table (`.profile-snapshot`); separators stay at the end of a line when items wrap. One 3px copper line with a single node (`.about-hero__line`) runs from the left page edge to the table; hidden below 768px. No plate and no second line. The angled frame is for the hero and share image only.
 
 ### 8.2 Viewport behaviour
 
